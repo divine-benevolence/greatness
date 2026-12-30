@@ -114,3 +114,92 @@ def clocks(ink, light, red):
 spectrum('#2a0f14', '#fbf3ea')
 kilim('#1c1233', '#faf6fb', '#f0c23a')
 clocks('#16181a', '#ffffff', '#d52b1e')
+
+
+def solids(ink, light):
+    """Kepler: the five regular solids he once hung between the planets."""
+    import numpy as np
+    from scipy.spatial import ConvexHull
+    g = (1+5**.5)/2
+    sets = [[(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)], [(x,y,z) for x in (-1,1) for y in (-1,1) for z in (-1,1)], [(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)],
+            [(x,y,z) for x in (-1,1) for y in (-1,1) for z in (-1,1)]+[v for a in (-1,1) for b in (-1,1) for v in ((0,a/g,b*g),(a/g,b*g,0),(a*g,0,b/g))],
+            [v for a in (-1,1) for b in (-1,1) for v in ((0,a,b*g),(a,b*g,0),(a*g,0,b))]]
+    a, b = .52, .38
+    turn = np.array([[1,0,0],[0,np.cos(b),-np.sin(b)],[0,np.sin(b),np.cos(b)]])@np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]])
+    s = ''
+    for i, pts in enumerate(sets):
+        q = np.array(pts, float); q = q/np.linalg.norm(q[0])@turn.T*(24 if i == 0 else 21.5); hull = ConvexHull(q); cx, cy = 36+72*i, 26 if i == 0 else 24
+        faces = {}
+        for tri, eq in zip(hull.simplices, hull.equations): faces.setdefault(tuple(np.round(eq, 3)), set()).update(tri)
+        for eq, idx in sorted(faces.items(), key=lambda f: f[0][2]):
+            if eq[2] <= 0: continue
+            p = q[list(idx)]; c = p.mean(0); u = p[0]-c; u /= np.linalg.norm(u); v = np.cross(eq[:3], u)
+            p = p[np.argsort(np.arctan2((p-c)@v, (p-c)@u))]; shade = max(0, min(1, .5+.75*(eq[0]*.6+eq[1]*.65)))
+            d = 'M'+'L'.join(f'{cx+x:.1f} {cy+y:.1f}' for x, y, _ in p)+'z'
+            s += f'<path d="{d}" fill="{light}"/><path d="{d}" fill="{ink}" fill-opacity="{shade*.85:.2f}" stroke="{ink}" stroke-width="1.8" stroke-linejoin="round"/>'
+    write('solids', 360, s)
+
+
+def wycinanki(ink, light, red):
+    """Curie: folded paper-cuts from the country she never stopped belonging to."""
+    half = (f'<path d="M0 46C-3 34-3 22 0 12C3 22 3 34 0 46z" fill="{ink}"/><path d="M0 20C-9 18-12 9-8 2C-5 5-3 6 0 1V20z" fill="{red}"/><path d="M0 16C-3 14-5 10-4 7L0 10z" fill="{light}"/>'
+            f'<path d="M-1 40C-12 40-20 33-20 23C-10 23-3 30-1 40z" fill="{ink}"/><path d="M-4 37C-10 35-15 31-17 26" stroke="{light}" stroke-width="1.6" fill="none"/>'
+            # a cockerel, facing the flower
+            f'<path d="M-24 20C-27 14-25 9-20 8C-19 5-17 4-16 6L-12 9L-16 11C-15 18-18 26-26 28C-34 30-41 25-47 14C-48 24-46 34-38 38C-32 41-27 38-24 34C-20 29-20 24-24 20z" fill="{ink}"/>'
+            f'<path d="M-21 7C-23 3-20 2-19 4C-18 1-15 2-17 5zM-15 11C-13 13-13 16-15 16C-17 15-16 13-15 11z" fill="{red}"/><circle cx="-19" cy="10.5" r="1.3" fill="{light}"/>'
+            f'<path d="M-38 24C-34 32-28 32-24 26M-41 28C-36 36-29 36-25 31" stroke="{light}" stroke-width="1.7" fill="none"/><path d="M-30 39L-32 46M-33 39L-35 46" stroke="{ink}" stroke-width="2"/>')
+    write('wycinanki', 96, f'<g transform="translate(48 0)">{half}<g transform="scale(-1 1)">{half}</g></g><path d="M0 47.2H96" stroke="{ink}" stroke-width="1.6"/>')
+
+
+def alpana(light):
+    """Tagore: the white rice-paste patterns drawn on the floors of Bengal, and on his school's."""
+    s = ''
+    for i in range(2):
+        s += (f'<g transform="translate({24+48*i} 24){" scale(1 -1)" if i else ""}" fill="none" stroke="{light}" stroke-linecap="round">'
+              f'<path d="M-6 15C-20 12-21-7-8-14C1-18 13-13 13-4C13 4 5 8 0 4C-4 0-1-6 4-5" stroke-width="3.4"/><path d="M-12 17C-26 11-25-11-10-19" stroke-width="1.4"/>'
+              f'<path d="M-6 15C4 19 16 16 24 5" stroke-width="2.4"/><path d="M12 13C12 18 17 20 20 17C18 14 15 12 12 13zM3 16C1 21 5 24 9 22C9 18 7 16 3 16z" fill="{light}" stroke="none"/></g>')
+        s += ''.join(f'<circle cx="{24+48*i+x}" cy="{24+(-y if i else y)}" r="{r}" fill="{light}"/>' for x, y, r in ((16,-18,2.4),(21,-13,1.8),(23,-7,1.4),(-19,20,1.8),(5,-1,1.6)))
+    write('alpana', 96, s)
+
+
+def phulkari(colours):
+    """Bhagat Puran Singh: phulkari, flower-work in floss silk on plain homespun."""
+    s, n = '', 12
+    for k, (cx, c, d) in enumerate(((0, colours[0], colours[1]), (24, colours[2], colours[3]), (48, colours[0], colours[1]))):
+        for cy in ((24,) if k != 1 else (0, 48)):
+            for i in range(-n+1, n):                    # stitches: each half of a diamond catches the light its own way
+                w = 23*(1-abs(i)/n); y = cy+i*2
+                if abs(i) % 5 == 4: continue
+                s += f'<path d="M{cx-w:.1f} {y}H{cx-.8}" stroke="{c}" stroke-width="1.5"/>'
+                x = cx+(i+n)*.96 if i < 0 else None
+            for j in range(1, n):
+                h = 23*(1-j/n); x = cx+j*2
+                s += f'<path d="M{x} {cy-h:.1f}V{cy+h:.1f}" stroke="{d}" stroke-width="1.5"/>'
+            s += f'<path d="M{cx-6} {cy}L{cx} {cy-6}L{cx+6} {cy}L{cx} {cy+6}z" fill="{colours[4]}"/><path d="M{cx-2.6} {cy}L{cx} {cy-2.6}L{cx+2.6} {cy}L{cx} {cy+2.6}z" fill="{c}"/>'
+    write('phulkari', 48, s)
+
+
+def inlay(ink, marble, red, green, gold, blue):
+    """Maskeen: flowers of coloured stone set in white marble, as on the walls of the Darbar Sahib."""
+    flower = lambda x, y, c, r: ''.join(f'<path d="M{x} {y}C{x-r*.5} {y-r*.5} {x-r*.45} {y-r} {x} {y-r*1.1}C{x+r*.45} {y-r} {x+r*.5} {y-r*.5} {x} {y}z" fill="{c}" stroke="{gold}" stroke-width=".8" transform="rotate({a} {x} {y})"/>' for a in range(0, 360, 60))+f'<circle cx="{x}" cy="{y}" r="{r*.24}" fill="{gold}"/>'
+    leaf = lambda x, y, a, l=9: f'<path d="M0 0C{l*.3} {-l*.45} {l*.8} {-l*.4} {l} 0C{l*.8} {l*.3} {l*.3} {l*.35} 0 0z" fill="{green}" transform="translate({x} {y}) rotate({a})"/>'
+    s = f'<rect width="120" height="48" fill="{marble}"/><path d="M0 3.5H120M0 44.5H120" stroke="{gold}" stroke-width="1.6"/>'
+    s += f'<path d="M0 24C10 38 22 38 30 24S50 10 60 24S80 38 90 24S110 10 120 24" fill="none" stroke="{green}" stroke-width="1.8"/>'
+    s += ''.join(leaf(*q) for q in ((9,33,200),(20,35,-40),(41,14,20),(52,15,150),(69,33,200),(80,35,-40),(101,14,20),(112,15,150),(36,17,-70,8),(96,17,-70,8)))
+    s += flower(15, 18, red, 10.5)+flower(45, 31, blue, 9.5)+flower(75, 18, gold, 0)+flower(75, 18, red, 10.5)+flower(105, 31, blue, 9.5)
+    write('inlay', 120, s)
+
+
+def message(ink, light):
+    """Sagan: the 1,679 bits sent from Arecibo towards the stars in 1974, laid on its side."""
+    rows = (Path(__file__).parent/'arecibo.txt').read_text().split(); u = 48/25
+    cells = ''.join(f'M{(r+1.5)*u:.2f} {(22-c+1)*u:.2f}h{u:.2f}v{u:.2f}h-{u:.2f}z' for r, row in enumerate(rows) for c, bit in enumerate(row) if bit == '1')
+    write('message', 146, f'<rect width="146.1" height="48" fill="{ink}"/><path d="{cells}" fill="{light}"/>')
+
+
+solids('#231a08', '#fffaea')
+wycinanki('#152015', '#fbfdf0', '#a81f3d')
+alpana('#fff7ec')
+phulkari(['#c4452a', '#e07b2c', '#a51f4d', '#d64a6c', '#f0b93a'])
+inlay('#101a3a', '#fbfbf4', '#a3262e', '#2f6b4a', '#c99a2e', '#2b4a9b')
+message('#241018', '#fff8ea')

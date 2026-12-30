@@ -1,0 +1,15 @@
+/* Germany.
+   The black frame of a woodcut, and a modern blackletter. Printing with movable type
+   began here, and German books kept their broken letters for four hundred years.
+   Initials are set in red, as rubricators did. */
+
+.germany{--title:"Grenze Gotisch","UnifrakturMaguntia",serif;--rule:5px solid var(--ink)}
+.germany h1{font-size:clamp(54px,6.3vw,104px);line-height:.9;letter-spacing:-.005em}
+.germany .essay h2{font-size:clamp(40px,4.1vw,64px);line-height:.98}
+.germany .lists h2{font-size:28px}
+.germany .meet b{font-size:26px;line-height:1.15}
+.germany .essay h2+p::first-letter{font-size:5.4em;line-height:.66;padding:.08em .08em 0 0}
+.germany :is(.right>*,.portrait)::before{content:"";position:absolute;inset:8px;border:7px solid var(--ink);pointer-events:none}
+.germany :is(.right>*,.portrait){outline:1.5px solid var(--ink);outline-offset:-19px}
+.germany .portrait{padding:20px}
+@media(max-width:860px){.germany :is(.right>*,.portrait){position:relative}}

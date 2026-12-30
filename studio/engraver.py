@@ -202,7 +202,7 @@ class Plate:
         self.line(lower, [.8, 1.5, 1.9, 1.5, .8])
         self.catchlight(x-r*.34, y-r*.38, r*.25)
 
-    def brow(self, spine, height, count=60, length=15, lean=.35):
+    def brow(self, spine, height, count=60, length=15, lean=.35, weight=1.):
         """Eyebrow hairs, rising along a spine."""
         q = spline(spine, step=1)
         t = np.gradient(q, axis=0)
@@ -212,7 +212,7 @@ class Plate:
             a = q[i]+[0, self.rng.uniform(-.5, .5)*h]
             d = t[i]/np.hypot(*t[i]); lift = lean*(1-1.5*u)
             b = a+length*self.rng.uniform(.6, 1.1)*np.array([d[0]+lift*d[1], d[1]-lift*abs(d[0])])
-            self.line([a, (a+b)/2+[0, -.8], b], [1.2, 2.3, .7], taper=4)
+            self.line([a, (a+b)/2+[0, -.8], b], [1.2*weight, 2.3*weight, .7*weight], taper=4)
 
     def skin(self, region, form):
         """Flesh: lines that wrap the form, crossed where the shadow is deep."""

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB" class="germany">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Johannes Kepler</title>
+<meta name="description" content="The life and work of Johannes Kepler, who found the three laws that every planet obeys.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/germany.css">
+<style>
+/* The brass of old instruments, with a rubricator’s red */
+:root{--field:#cdb257;--ink:#231a08;--white:#fffaea;--rubric:#a5281b;--frieze:url(../assets/ornaments/solids.svg)}
+.score{width:100%;max-width:600px}
+.score>div{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.2em 4.2em;gap:4px 12px;align-items:center;border-top:1.5px solid var(--ink);padding:7px 0}
+.score>div:first-child{border:0;font-style:italic;font-size:15px;align-items:end}
+.score span{text-align:right;font-variant-numeric:tabular-nums lining-nums}
+.score button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;width:100%;height:54px;padding:0 12px;text-align:left}
+.score button svg{width:100%;height:40px}
+.score button path{fill:none;stroke:var(--field);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.score button.on{background:var(--rubric)}
+.score button.on path{stroke:var(--white)}
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html">All names</a>
+    <h1>Johannes Kepler</h1>
+    <p class="known">Half blind and seldom paid, he found the three laws that every planet obeys.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>27 December 1571, Weil der Stadt, near Stuttgart</dd></div>
+      <div><dt>Died</dt><dd>15 November 1630, Regensburg, aged 58</dd></div>
+      <div><dt>Nationality</dt><dd>German, a subject of the Holy Roman Empire</dd></div>
+      <div><dt>Family</dt><dd>Heinrich Kepler, a soldier for hire, and Katharina Guldenmann, a healer. He married Barbara Müller, 1597, and Susanna Reuttinger, 1613.</dd></div>
+      <div><dt>Studied</dt><dd>Theology, University of Tübingen</dd></div>
+      <div><dt>Worked</dt><dd>Schoolteacher in Graz; Imperial Mathematician in Prague, from 1601; Linz</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section>
+        <h2>Discoveries</h2>
+        <ul>
+          <li><span class="year">1604</span><span>How the eye forms an image</span></li>
+          <li><span class="year">1609</span><span>The first law: orbits are ellipses</span></li>
+          <li><span class="year">1609</span><span>The second law: equal areas</span></li>
+          <li><span class="year">1611</span><span>Why snowflakes have six corners, asked for the first time</span></li>
+          <li><span class="year">1618</span><span>The third law: distance and time</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Books</h2>
+        <ul>
+          <li><span class="year">1596</span><span><cite>Mysterium Cosmographicum</cite></span></li>
+          <li><span class="year">1609</span><span><cite>Astronomia Nova</cite></span></li>
+          <li><span class="year">1619</span><span><cite>Harmonices Mundi</cite></span></li>
+          <li><span class="year">1627</span><span><cite>The Rudolphine Tables</cite></span></li>
+          <li><span class="year">1634</span><span><cite>Somnium</cite>, a journey to the Moon, printed after his death</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/johannes-kepler.svg" alt="Drawing of a man in his fifties with cropped dark hair, a pointed beard and a wide white lace collar, looking sideways at us" width="1000" height="1135">
+      <figcaption>Drawn after the portrait he had sent to Strasbourg in 1627. The five solids in the border were his first great idea, and it was wrong.</figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>A beautiful mistake</h2>
+    <p>When he was six, his mother took him up a hill to see a comet. Not long after, smallpox ruined his eyesight. He would never see the stars clearly. He became the greatest astronomer of his age by thinking about other people’s measurements.</p>
+    <p>In 1595 he was a schoolteacher in Graz, drawing a figure on the board, when an idea took hold of him that he never let go. There were six known planets. Why six? There are exactly five perfectly regular solids. Set them one inside another with a sphere between each, and the spheres fall into nearly the right places for the six planets. This, he thought, was the plan God had used.</p>
+    <p>It is lovely, and it is false. There are more planets, and the fit is not good enough. But to test it he needed the best observations in the world, and those belonged to one man, a Danish nobleman in Prague with a metal nose, named Tycho Brahe.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="solids">
+      <svg viewBox="-300 -300 600 600" role="img" aria-label="Five regular solids nested one inside another with spheres between them"></svg>
+      <div class="tools"><label for="spin">Turn <input id="spin" type="range" min="0" max="360" value="28"></label><label for="near">Go inside <input id="near" type="range" min="0" max="100" value="0"></label></div>
+      <figcaption>From the outside in: the cube, the tetrahedron, the dodecahedron, the icosahedron, the octahedron. The spheres carry Saturn, Jupiter, Mars, Earth, Venus and Mercury.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Eight minutes of arc</h2>
+    <p>Tycho died in 1601, and Kepler inherited the numbers and the problem of Mars. For two thousand years everyone had agreed that the heavens move in circles. After years of work, and about nine hundred pages of sums, he had a circle that matched Tycho’s Mars almost perfectly. It was out, at worst, by eight minutes of arc, about a quarter of the width of the Moon.</p>
+    <p>Anyone else would have published. Kepler knew that Tycho did not make mistakes that size. He threw the circle away.</p>
+    <p>What was left was an ellipse, a circle that has been leaned on, with the Sun not in the middle but off to one side. That is the first law. And the planet does not keep a steady pace. Near the Sun it hurries, far away it dawdles, and always in such a way that the line joining it to the Sun sweeps out the same area in the same time. That is the second.</p>
+    <p>Those eight minutes, he wrote, had shown the way to the renewal of the whole of astronomy.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="ellipse">
+      <svg viewBox="-300 -240 600 480" role="img" aria-label="A planet on an ellipse with the Sun at one focus. Twelve sectors, wide near the Sun and narrow far away, all have the same area."></svg>
+      <div class="tools"><label for="time">Time <input id="time" type="range" min="0" max="1200" value="95"></label><label for="squash">Stretch <input id="squash" type="range" min="0" max="80" value="58"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The music of the planets</h2>
+    <p>His life was falling apart around him. His first wife died, and several of his children. War was coming. In 1615 his mother was accused of witchcraft. She was over seventy and spent fourteen months in prison, in chains, threatened with torture. Kepler, the Emperor’s mathematician, put down his work, went home and conducted her defence himself. She was freed in 1621, and died the next year.</p>
+    <p>In the middle of this he wrote a book about harmony. He believed that each planet sang, the pitch rising as it sped up and falling as it slowed. And in the spring of 1618, looking for the chord, he found the third law.</p>
+    <p>Take a planet’s distance from the Sun and multiply it by itself three times over. Take its year and multiply it by itself twice. The two numbers are the same, for every planet there is.</p>
+    <blockquote>The book is written, to be read either now or by posterity, I care not which. It can wait a century for a reader, as God himself has waited six thousand years for a witness.</blockquote>
+  </div>
+  <div class="right">
+    <figure class="plate" id="songs">
+      <div class="score"></div>
+      <figcaption>Distance is measured against the Earth’s, and time in our years. Each voice follows the planet’s true changes of speed through one orbit, moved by whole octaves into our hearing, as Kepler did himself.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Where you meet him</h2>
+    <p>He was never paid what he was owed. In 1630 he rode to Regensburg, in winter, to ask for it, fell ill and died there. The war destroyed the churchyard, and his grave is lost. He had written his own epitaph: <i>I measured the heavens, now I measure the shadows of the Earth.</i></p>
+    <ul class="meet">
+      <li><b>In the atom</b> In 1913 Niels Bohr pictured the atom as a tiny solar system, with electrons circling a nucleus. Soon afterwards Arnold Sommerfeld gave them Kepler’s ellipses. The picture has since dissolved into clouds of probability, but it is still the one most of us carry in our heads.</li>
+      <li><b>In Newton</b> Newton found gravity by asking what force would make Kepler’s three laws true.</li>
+      <li><b>In every new world</b> We weigh distant stars and find planets around them with the third law. The telescope that discovered more than two thousand of those planets was named Kepler.</li>
+      <li><b>At the greengrocer’s</b> He guessed in 1611 that oranges cannot be stacked more tightly than a grocer stacks them. It took until 1998 to prove him right.</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate">
+      <svg viewBox="-300 -300 600 600" role="img" aria-label="An atom drawn as a tiny solar system. Electrons follow circles and Kepler ellipses around a nucleus."><g fill="none"><ellipse cx="0.0" rx="265.6" ry="265.6" transform="rotate(0)" stroke="var(--ink)" stroke-width="4" /><circle cx="-47.2" cy="-261.4" r="8" transform="rotate(0)" fill="var(--white)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="140.9" rx="149.4" ry="49.8" transform="rotate(140)" stroke="var(--rubric)" stroke-width="2.2" /><circle cx="55.0" cy="-40.8" r="8" transform="rotate(140)" fill="var(--white)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="111.4" rx="149.4" ry="99.6" transform="rotate(7)" stroke="var(--rubric)" stroke-width="2.2" /><circle cx="213.6" cy="72.6" r="8" transform="rotate(7)" fill="var(--white)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="0.0" rx="149.4" ry="149.4" transform="rotate(0)" stroke="var(--rubric)" stroke-width="4" /><circle cx="-116.6" cy="-93.4" r="8" transform="rotate(0)" fill="var(--white)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="57.5" rx="66.4" ry="33.2" transform="rotate(109)" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray='1 7' stroke-linecap='round'/><ellipse cx="0.0" rx="66.4" ry="66.4" transform="rotate(0)" stroke="var(--ink)" stroke-width="4" /><circle cx="25.1" cy="-61.5" r="8" transform="rotate(0)" fill="var(--white)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="0.0" rx="16.6" ry="16.6" transform="rotate(0)" stroke="var(--ink)" stroke-width="4" /><circle cx="-8.4" cy="14.3" r="8" transform="rotate(0)" fill="var(--white)" stroke="var(--ink)" stroke-width="2.5"/></g><circle r="9" fill="var(--rubric)" stroke="var(--ink)" stroke-width="2.5"/></svg>
+      <figcaption>The atom as Sommerfeld drew it around 1916: in red, the three orbits an electron might choose in the third level alone, a circle and two of Kepler’s ellipses. Bohr had only the circles.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p>Max Caspar’s <cite>Kepler</cite>, the classic life. Ulinka Rublack, <cite>The Astronomer and the Witch</cite>, 2015, on the trial of his mother. <a href="https://en.wikipedia.org/wiki/Johannes_Kepler">Wikipedia</a>, against which most dates here were checked.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. The face was studied from the painting given to Strasbourg by his friend Matthias Bernegger.</p>
+  </div>
+  <a class="next" href="../isaac-newton/index.html"><span>Next</span><b>Isaac Newton</b></a>
+</footer>
+<script src="../assets/book.js"></script>
+<script src="solids.js"></script>
+<script src="ellipse.js"></script>
+<script src="songs.js"></script>
+</body>
+</html>

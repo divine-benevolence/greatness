@@ -1,0 +1,20 @@
+/* India.
+   Names stand in their own script first. Tiro is a family drawn for exactly this,
+   traditional book faces for the scripts of the subcontinent and Latin letters to match.
+   Punjab: a double line with a stitched diamond at each corner, from phulkari.
+   Bengal: a line of dots, as alpana is laid out on a floor with a fingertip. */
+
+.india{--title:"Tiro","Caslon",serif}
+.india .native{font-size:clamp(40px,4.6vw,74px);line-height:1.25;margin:0;color:var(--rubric);order:-1}
+.india h1{font-size:clamp(34px,3.7vw,60px);line-height:1.05;margin-top:.05em}
+.india :is(.right>*,.portrait)::before{content:"";position:absolute;inset:8px;pointer-events:none}
+.india .portrait{padding:24px 22px}
+
+.punjab{--rule:4px double var(--ink)}
+.punjab :is(.right>*,.portrait)::before{border:5px double var(--ink)}
+.punjab :is(.right>*,.portrait)::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--rubric);
+  --d:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22"><path d="M11 0L22 11L11 22L0 11z"/></svg>');
+  mask:var(--d) 0 0/21px no-repeat,var(--d) 100% 0/21px no-repeat,var(--d) 0 100%/21px no-repeat,var(--d) 100% 100%/21px no-repeat}
+.bengal{--rule:3px dotted var(--ink)}
+.bengal :is(.right>*,.portrait)::before{border:5px dotted var(--white)}
+@media(max-width:860px){.india :is(.right>*,.portrait){position:relative}}
