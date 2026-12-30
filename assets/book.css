@@ -1,0 +1,138 @@
+/* The book: everything that stays the same from person to person.
+   Nations live in /nations, a person's own colours in the <style> of their page. */
+
+@font-face{font-family:"Caslon";src:url(fonts/libre-caslon-text.woff2);font-display:swap}
+@font-face{font-family:"Caslon";src:url(fonts/libre-caslon-text-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:"Caslon";src:url(fonts/libre-caslon-text-bold.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"Caslon Display";src:url(fonts/libre-caslon-display.woff2);font-display:swap}
+@font-face{font-family:"Hammersmith";src:url(fonts/hammersmith-one.woff2);font-display:swap}
+
+:root{
+  color-scheme:light;
+  --leaf:#fdfdfb;              /* the left-hand page */
+  --field:#b9c2c4;             /* the toned paper on the right */
+  --ink:#14181b;
+  --white:#fbf9ef;
+  --rubric:#a3261c;            /* the second colour, used sparingly */
+  --text:"Caslon",Baskerville,Georgia,serif;
+  --title:"Caslon Display","Caslon",Baskerville,Georgia,serif;
+  --rule:1.5px solid var(--ink); /* nations replace this with their own */
+  --margin:clamp(22px,5vw,84px);
+}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--leaf);color:var(--ink);font:17px/1.65 var(--text);font-kerning:normal;
+  font-variant-numeric:oldstyle-nums;text-rendering:optimizeLegibility;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--rubric)}
+:focus-visible{outline:3px solid var(--rubric);outline-offset:4px}
+h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg,canvas{display:block;max-width:100%}
+
+/* two facing pages */
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.left{padding:clamp(28px,4.4vh,52px) var(--margin) 64px}
+.right{background:var(--field)}
+.right>*{position:sticky;top:0;height:100vh;min-height:560px}
+
+/* the portrait page */
+.portrait{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.portrait img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;view-transition-name:portrait}
+.portrait figcaption{padding:0 24px 18px;text-align:center;font-size:14px;line-height:1.5;font-style:italic}
+.frieze{height:48px;background:var(--frieze) 50% 0 var(--frieze-repeat,repeat-x)}
+
+/* the particulars */
+.back{display:inline-block;font-size:15px;font-style:italic;margin-bottom:clamp(20px,4.5vh,48px)}
+h1{font:400 clamp(46px,5.4vw,88px)/1 var(--title);letter-spacing:-.012em;text-wrap:balance}
+.known{font-size:clamp(19px,1.5vw,23px);line-height:1.42;font-style:italic;margin-top:.8em;max-width:27em;text-wrap:pretty}
+.facts{margin-top:clamp(20px,3.6vh,36px);border-top:var(--rule);font-size:15.5px;line-height:1.5}
+.facts div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.facts dt{font-style:italic}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 36px;margin-top:28px;font-size:15.5px;line-height:1.45}
+.lists h2{font:400 23px/1.2 var(--title);color:var(--rubric);margin-bottom:8px}
+.lists li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;padding:3px 0}
+.lists .wide{grid-column:1/-1}
+.year{font-variant-numeric:oldstyle-nums}
+
+/* the essay */
+.essay .left{padding-block:clamp(64px,13vh,140px);display:flex;flex-direction:column;justify-content:center}
+.essay .left>*{max-width:35em;width:100%;margin-inline:auto}
+.essay h2{font:400 clamp(34px,3.5vw,54px)/1.06 var(--title);letter-spacing:-.008em;text-wrap:balance;padding-top:20px;margin-bottom:.7em;border-top:var(--rule)}
+.essay p{text-wrap:pretty;hanging-punctuation:first}
+.essay p+p{text-indent:1.5em}
+.essay h2+p::first-letter{font:400 4.5em/.76 var(--title);float:left;padding:.075em .09em 0 0;color:var(--rubric)}
+.essay blockquote{margin:1.3em 0;padding-left:1.5em;font-size:1.1em;line-height:1.5;font-style:italic}
+.essay blockquote+p,.plate p+p{text-indent:0}
+.meet{margin-top:.4em}
+.meet li{padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.meet b{display:block;font:400 21px/1.3 var(--title)}
+
+/* the plates */
+.plate{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:28px clamp(18px,3.4vw,56px)}
+.plate>svg,.plate>canvas{width:100%;flex:0 1 auto;min-height:0;max-height:70vh}
+.plate svg text{font-family:var(--text);fill:var(--ink)}
+.plate figcaption{max-width:36em;font-size:15.5px;line-height:1.5;text-align:center;text-wrap:balance}
+.plate output{display:block;min-height:3em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%}
+button{font:16px/1 var(--text);color:var(--white);background:var(--ink);border:0;padding:0 18px;height:44px;cursor:pointer}
+button:hover{background:var(--rubric)}
+button.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+button.quiet:hover{color:var(--white);background:var(--ink)}
+.tools label{display:flex;gap:16px;align-items:center;width:min(100%,460px);font-style:italic;white-space:nowrap}
+input[type=range]{appearance:none;flex:1;height:44px;margin:0;background:linear-gradient(var(--ink),var(--ink)) 50%/100% 2px no-repeat;cursor:grab}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--white);border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--white);border:3px solid var(--ink)}
+
+/* the last page */
+.end{border-top:var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.end>*{padding:48px var(--margin) 56px}
+.end h2{font:400 25px/1.2 var(--title);margin-bottom:.5em}
+.end .notes{font-size:15px;line-height:1.55}
+.end .notes p+p,.end .notes h2:not(:first-child){margin-top:1em}
+.next{background:var(--ink);color:var(--white);text-decoration:none;display:flex;flex-direction:column;justify-content:center}
+.next:hover{color:var(--white);background:var(--rubric)}
+.next b{font:400 clamp(38px,4.6vw,72px)/1.04 var(--title)}
+.next span{font-style:italic}
+
+/* the contents page */
+.contents{position:relative}
+.contents .left{display:flex;flex-direction:column}
+.contents h1{font-size:clamp(58px,8.2vw,136px)}
+.contents .known{margin-bottom:auto}
+.names{margin-top:56px;border-top:var(--rule)}
+.names li{border-bottom:1px solid var(--ink)}
+.names a{display:block;padding:20px 0 18px;text-decoration:none}
+.names b{display:block;font-family:var(--title);font-weight:400;font-size:clamp(34px,3.9vw,60px);line-height:1.08}
+.names small{font-size:15.5px;font-style:italic}
+.names .portrait{position:absolute;inset:0 0 auto 50%;height:100vh;min-height:560px;background:var(--field);color:var(--ink);opacity:0;transition:opacity .45s}
+.names .portrait img{view-transition-name:none}
+.names li:first-child .portrait{opacity:1}
+.names li:is(:hover,:focus-within) .portrait{opacity:1;z-index:1}
+.contents .colophon{margin-top:26px;font-size:14px}
+
+@media(max-width:860px){
+  body{font-size:16.5px}
+  .spread,.end{grid-template-columns:minmax(0,1fr)}
+  .spread{min-height:0}
+  .right>*{position:static;height:auto;min-height:0}
+  .opening .right{order:-1}
+  .portrait img{height:auto;aspect-ratio:1/1.12;object-fit:cover}
+  .frieze{height:36px;background-size:auto 36px}
+  .plate{padding:40px 30px}
+  .plate>svg,.plate>canvas{max-height:none}
+  .essay .left{padding-block:56px 48px}
+  .contents .known{margin-bottom:0}
+  .names{border:0;margin-top:36px}
+  .names li{border:0;margin-inline:calc(var(--margin)*-1)}
+  .names a{padding:0}
+  .names .text{display:block;padding:18px var(--margin) 40px}
+  .names .portrait{position:static;inset:auto;height:auto;min-height:0;opacity:1}
+  .names .portrait figcaption{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}html{scroll-behavior:auto}
+  @view-transition{navigation:none}
+}
+@media print{.right>*{position:static;height:auto}.tools,.back,.next{display:none}}

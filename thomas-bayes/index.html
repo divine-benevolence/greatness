@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB" class="britain georgian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thomas Bayes</title>
+<meta name="description" content="The life and work of Thomas Bayes, minister and mathematician, who found the rule for changing your mind.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/britain.css">
+<style>
+/* Verditer, the blue-green of Georgian wallpaper, with a printer's red */
+:root{--field:#7fb0a4;--ink:#10211f;--white:#f7f5ea;--rubric:#a3261c;--frieze:url(../assets/ornaments/flowers.svg);--frieze-repeat:round}
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html">All names</a>
+    <h1>Thomas Bayes</h1>
+    <p class="known">A country minister who worked out how a reasonable person should change their mind.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>1701 or 1702, in London or Hertfordshire. No record survives.</dd></div>
+      <div><dt>Died</dt><dd>7 April 1761, Tunbridge Wells, Kent, aged 59</dd></div>
+      <div><dt>Nationality</dt><dd>English</dd></div>
+      <div><dt>Father</dt><dd>Joshua Bayes, Presbyterian minister in London</dd></div>
+      <div><dt>Studied</dt><dd>Logic and theology, University of Edinburgh, from 1719</dd></div>
+      <div><dt>Lived by</dt><dd>Ministry at the Mount Sion Chapel, Tunbridge Wells</dd></div>
+      <div><dt>Elected</dt><dd>Fellow of the Royal Society, 1742</dd></div>
+      <div><dt>Buried</dt><dd>Bunhill Fields, London</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section class="wide">
+        <h2>Writings</h2>
+        <ul>
+          <li><span class="year">1731</span><span><cite>Divine Benevolence, or an Attempt to Prove That the Principal End of the Divine Providence and Government is the Happiness of His Creatures</cite></span></li>
+          <li><span class="year">1736</span><span><cite>An Introduction to the Doctrine of Fluxions</cite>, published without his name</span></li>
+          <li><span class="year">1763</span><span><cite>An Essay towards Solving a Problem in the Doctrine of Chances</cite>, published after his death</span></li>
+        </ul>
+      </section>
+      <section class="wide">
+        <h2>What he gave us</h2>
+        <p>Bayes’s theorem, and with it the idea that a degree of belief is a number, and that evidence should move it.</p>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/thomas-bayes.svg" alt="Drawing of a man in a black minister’s gown and white preaching bands, his short hair dark, looking straight at us" width="1000" height="1135">
+      <figcaption>Drawn after the only picture said to show him. It first appeared in 1936, and it may not be him.</figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>A happiness argument</h2>
+    <p>Almost everything about Thomas Bayes is uncertain, which suits the man who taught us to measure uncertainty. We do not know the day he was born. His family were Dissenters, Protestants who worshipped outside the Church of England, and their baptisms are missing from the parish registers. His tombstone says he was fifty-nine when he died in April 1761, so we count backwards.</p>
+    <p>England’s two universities were kept for Anglicans. So in 1719 he went north to Edinburgh, to read logic and theology, and came home to assist his father, a well-known Presbyterian minister in London. By about 1734 he had a chapel of his own in Tunbridge Wells, a spa town in Kent, and there he stayed for the rest of his life.</p>
+    <p>His first book was not about mathematics at all. Another clergyman, John Balguy, had argued that God acts out of rectitude, doing whatever is fitting. Bayes thought this missed the point of making a world. The principal end of creation, he answered, is the happiness of the creatures in it. He called his reply <cite>Divine Benevolence</cite>.</p>
+  </div>
+  <div class="right">
+    <figure class="plate">
+      <div class="titlepage" role="img" aria-label="Title page: Divine Benevolence, or, an attempt to prove that the principal end of the Divine Providence and Government is the happiness of his creatures. London, printed for John Noon, 1731.">
+        <p class="t1">Divine Benevolence:</p>
+        <p class="t2">OR,</p>
+        <p class="t3">An ATTEMPT to prove that the</p>
+        <p class="t4">Principal End</p>
+        <p class="t3">Of the Divine <span>Providence</span> and <span>Government</span></p>
+        <p class="t2">IS THE</p>
+        <p class="t5">Happiness of his Creatures.</p>
+        <div class="orn"></div>
+        <p class="t6"><i>LONDON:</i><br>Printed for <span>John Noon</span>.<br>1731.</p>
+      </div>
+      <figcaption>The title page of his first book, set afresh.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>A ball, a table, and a turned back</h2>
+    <p>In 1734 Bishop Berkeley mocked Newton’s calculus. Its vanishing quantities, he said, were the ghosts of departed quantities. Two years later an anonymous book took up the defence, calmly, one step at a time. It was by Bayes. It is the only mathematics he published in his life, and it is probably what made him a Fellow of the Royal Society in 1742.</p>
+    <p>The great work stayed in a drawer. It starts with a square table, made perfectly level. Someone throws a ball, so that it is as likely to stop in one place as another, and a line is drawn through the spot where it rests. You have not seen it. Then a second ball is thrown, again and again, and each time you are told one thing only: which side of the line it stopped.</p>
+    <p>Where is the line? You cannot say. But you can say how sure you are that it lies between here and there, and with every throw you can say it better. Before Bayes, mathematicians reasoned from known causes to likely effects: from a fair coin to its tosses. He had turned round and walked the other way, from the tosses to the coin.</p>
+    <p>Try it for yourself on the table. The white hill is your belief. Notice that it never quite becomes a certainty.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="table">
+      <svg viewBox="0 0 600 668" role="img" aria-label="A square table seen from above. A white curve on it shows where the hidden line probably is."></svg>
+      <figcaption><output aria-live="polite"></output></figcaption>
+      <div class="tools">
+        <button type="button" data-do="one">Throw a ball</button>
+        <button type="button" data-do="ten">Throw ten</button>
+        <button type="button" data-do="look" class="quiet">Turn and look</button>
+        <button type="button" data-do="again" class="quiet">New line</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Found among his papers</h2>
+    <p>Bayes died in 1761 without telling the world what he had done. We do not know why. His papers went to a friend and fellow minister, Richard Price, to whom he also left £100. Price found the essay, saw what it was, and prepared it for print.</p>
+    <blockquote>I now send you an essay which I have found among the papers of our deceased friend Mr. Bayes, and which, in my opinion, has great merit, and well deserves to be preserved.</blockquote>
+    <p>His letter was read to the Royal Society two days before Christmas, 1763. Price had a reason of his own for caring. If patterns in the world could be told apart from luck, he thought, then the order of nature could be shown to have a cause.</p>
+    <p>Hardly anyone noticed. In France, Pierre-Simon Laplace came upon the same idea by himself in 1774, and spent decades turning it into a tool that astronomers could use. Much of what we now call Bayesian was built by Laplace. But the first person to ask the question properly, and to answer it, was a minister in Kent who kept it to himself.</p>
+  </div>
+  <div class="right">
+    <figure class="plate">
+      <div class="problem">
+        <h3>Problem.</h3>
+        <p><i>Given</i> the number of times in which an unknown event has happened and failed: <i>Required</i> the chance that the probability of its happening in a single trial lies somewhere between any two degrees of probability that can be named.</p>
+      </div>
+      <figcaption>The whole question, as it opens the essay in the <cite>Philosophical Transactions</cite>, volume 53.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Where you meet him</h2>
+    <p>A test for a rare illness comes back positive. The test catches nine cases in ten and seldom raises a false alarm. Most people, and a good many doctors, conclude that they are almost certainly ill. Look at the thousand people in the picture before you agree. What you believed beforehand, that the illness is rare, still counts. Bayes tells you exactly how much.</p>
+    <ul class="meet">
+      <li><b>In the code room</b> At Bletchley Park, Alan Turing scored scraps of evidence about the day’s Enigma settings, adding them up until a guess was good enough to act on.</li>
+      <li><b>At the bottom of the sea</b> When Air France 447 was lost in 2009, two years of searching failed. Statisticians combined every clue, including the empty searches, into one map of belief. The wreck was found in April 2011.</li>
+      <li><b>In your inbox</b> The first good spam filters asked, word by word, how each one should change the odds that a message was junk.</li>
+      <li><b>In machines that learn</b> A self-driving car deciding where it is, a scientist weighing a new result, a model that knows how unsure it is: each starts with a belief, meets the evidence, and moves.</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate" id="crowd">
+      <svg viewBox="0 0 600 652" role="img" aria-label="A thousand small figures. Ninety-eight at the front have tested positive. Nine of those are ill."></svg>
+      <figcaption>A thousand people take the test, and ten are ill. It points at 98 of them, the front rows. Only the nine in red have the illness. The tenth, outlined at the back, was missed. A positive result means about a one in eleven chance.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p><a href="https://doi.org/10.1098/rstl.1763.0053">The Essay itself</a>, with Price’s letter, 1763. <a href="https://doi.org/10.1214/088342304000000189">David Bellhouse’s biography</a>, 2004, the fullest account of the life. <a href="https://en.wikipedia.org/wiki/Thomas_Bayes">Wikipedia</a>, against which most dates here were checked.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. The picture it follows comes from a 1936 history of life insurance that gave no source for it.</p>
+  </div>
+  <a class="next" href="../roger-penrose/index.html"><span>Next</span><b>Roger Penrose</b></a>
+</footer>
+<style>
+.titlepage,.problem{position:relative;background:var(--leaf);width:min(100%,440px);padding:clamp(26px,4vw,46px) clamp(20px,3vw,38px);text-align:center;box-shadow:0 0 0 1.5px var(--ink),7px 8px 0 color-mix(in srgb,var(--ink) 70%,var(--field))}
+.titlepage p{line-height:1.3;hanging-punctuation:none;text-wrap:balance}
+.t1{font:400 clamp(30px,3.1vw,42px)/1.1 var(--title);color:var(--rubric)}
+.t2{margin:.9em 0;font-size:14px;letter-spacing:.12em}
+.t4{font:400 clamp(28px,2.8vw,38px)/1.2 var(--title);margin:.15em 0 .25em}
+.t5{font:italic 400 clamp(21px,1.85vw,26px)/1.2 var(--text);color:var(--rubric)}
+.titlepage span{font-variant:small-caps;letter-spacing:.04em}
+.orn{height:48px;width:192px;margin:clamp(16px,3.4vh,34px) auto;background:var(--frieze) 0 0 repeat-x}
+.t6{border-top:var(--rule);padding-top:14px;font-size:16px}
+.problem{text-align:left;width:min(100%,500px)}
+.problem h3{font:400 clamp(30px,3vw,40px)/1 var(--title);letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-bottom:.8em}
+.problem p{font-size:clamp(20px,1.75vw,25px);line-height:1.5}
+.problem p::first-letter{font:400 3.1em/.78 var(--title);float:left;padding:.07em .08em 0 0;color:var(--rubric)}
+</style>
+<script src="table.js"></script>
+<script src="crowd.js"></script>
+</body>
+</html>

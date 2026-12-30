@@ -1,0 +1,15 @@
+/* Britain.
+   The thick-and-thin frame is what printers call an Oxford rule.
+   Georgian: Caslon, cut in London in the 1720s.
+   Modern: lettering in the line of Edward Johnston's alphabet for the London Underground, 1916.
+   Everything is scoped to .britain, so nations can share the contents page. */
+
+.britain{--rule:7px double var(--ink);--title:"Caslon Display","Caslon",Baskerville,Georgia,serif}
+.britain :is(.right>*,.portrait){outline:1.5px solid var(--ink);outline-offset:-12px}
+.britain :is(.right>*,.portrait)::before{content:"";position:absolute;inset:7px;border:3px solid var(--ink);pointer-events:none}
+.britain .portrait{padding:13.5px}
+
+.britain.modern{--title:"Hammersmith","Gill Sans",Cabin,sans-serif}
+.britain.modern h1{letter-spacing:-.025em;line-height:.96}
+.britain.modern .essay h2+p::first-letter{line-height:.74;padding-top:.06em}
+@media(max-width:860px){.britain :is(.right>*,.portrait){position:relative}}

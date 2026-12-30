@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-GB" class="britain modern">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roger Penrose</title>
+<meta name="description" content="The life and work of Sir Roger Penrose, who proved that black holes are no accident, and drew things that cannot exist.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/britain.css">
+<style>
+#tiles canvas{touch-action:none;cursor:grab;width:min(100%,620px,66vh);aspect-ratio:1}#tiles canvas:active{cursor:grabbing}
+/* The blue of a science paperback, with the yellow and red of post-war Britain */
+:root{--field:#6fb0d8;--ink:#0d1b38;--white:#fbf8ec;--rubric:#c8301c;--sun:#f4c93c;--frieze:url(../assets/ornaments/rhombs.svg)}
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html">All names</a>
+    <h1>Roger Penrose</h1>
+    <p class="known">He proved that black holes are no accident, and he did it the way he does everything, by drawing.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>8 August 1931, Colchester, Essex</dd></div>
+      <div><dt>Age</dt><dd><span data-born="1931-08-08">95</span></dd></div>
+      <div><dt>Nationality</dt><dd>English</dd></div>
+      <div><dt>Parents</dt><dd>Lionel Penrose, geneticist, and Margaret Leathes, physician</dd></div>
+      <div><dt>Studied</dt><dd>University College London; PhD at St John’s College, Cambridge, 1957</dd></div>
+      <div><dt>Chair</dt><dd>Rouse Ball Professor of Mathematics, Oxford, now emeritus</dd></div>
+      <div><dt>Honoured</dt><dd>Knighted 1994, Order of Merit 2000</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section>
+        <h2>Discoveries</h2>
+        <ul>
+          <li><span class="year">1955</span><span>The generalised inverse</span></li>
+          <li><span class="year">1958</span><span>The impossible triangle</span></li>
+          <li><span class="year">1965</span><span>The singularity theorem</span></li>
+          <li><span class="year">1967</span><span>Twistor theory</span></li>
+          <li><span class="year">1969</span><span>Cosmic censorship</span></li>
+          <li><span class="year">1971</span><span>Spin networks</span></li>
+          <li><span class="year">1974</span><span>Penrose tilings</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Books</h2>
+        <ul>
+          <li><span class="year">1989</span><cite>The Emperor’s New Mind</cite></li>
+          <li><span class="year">1994</span><cite>Shadows of the Mind</cite></li>
+          <li><span class="year">1996</span><span><cite>The Nature of Space and Time</cite>, with Stephen Hawking</span></li>
+          <li><span class="year">2004</span><cite>The Road to Reality</cite></li>
+          <li><span class="year">2010</span><cite>Cycles of Time</cite></li>
+          <li><span class="year">2016</span><cite>Fashion, Faith, and Fantasy in the New Physics of the Universe</cite></li>
+        </ul>
+      </section>
+      <section class="wide">
+        <h2>Prizes</h2>
+        <ul>
+          <li><span class="year">1985</span><span>Royal Medal</span></li>
+          <li><span class="year">1988</span><span>Wolf Prize in Physics, with Stephen Hawking</span></li>
+          <li><span class="year">2008</span><span>Copley Medal, the Royal Society’s oldest</span></li>
+          <li><span class="year">2020</span><span>Nobel Prize in Physics, one half, “for the discovery that black hole formation is a robust prediction of the general theory of relativity”</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/roger-penrose.svg" alt="Drawing of an older man in a tweed jacket, pullover and tie, wisps of hair out of place, glancing aside with a wry smile" width="1000" height="1135">
+      <figcaption>Drawn as he was at about eighty. The border is one of his tilings. It never repeats.</figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Impossibility in its purest form</h2>
+    <p>The Penroses played. Lionel, the father, studied genetics and made puzzles out of wood. One brother, Oliver, became a physicist. Another, Jonathan, became a chess grandmaster. Their sister, Shirley, became a geneticist. Roger, who spent the war years with them in Canada, was the one who drew.</p>
+    <p>In 1954, a student at a congress in Amsterdam, he walked into an exhibition by M. C. Escher, whose work was new to him, and came out spellbound. On the way home he set himself to draw something impossible of his own. He kept removing whatever was not needed, until three beams remained, each joined squarely to the next, in a triangle that no carpenter could build. He called it impossibility in its purest form.</p>
+    <p>He showed his father, who answered with a staircase that climbs for ever and arrives where it began. They published both, and sent them to Escher, who turned the staircase into <cite>Ascending and Descending</cite> and the triangle into <cite>Waterfall</cite>. None of them knew that a Swedish artist, Oscar Reutersvärd, had drawn such a triangle in 1934.</p>
+    <p>The trick is that every corner is honest. Only the whole is a lie. Penrose has been looking for the difference between the local and the global ever since.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="tribar">
+      <svg viewBox="-300 -280 600 560" role="img" aria-label="The Penrose triangle, built from beams. Turning it shows that its ends never meet."></svg>
+      <div class="tools"><label for="walk">Turn it <input id="walk" type="range" min="0" max="100" value="0"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>What happened while crossing the road</h2>
+    <p>Einstein’s equations said that a perfectly round star, falling in on itself, would crush to a point where space and time run out. But no star is perfectly round. Most physicists supposed that in the real world the pieces would miss one another and swirl back out.</p>
+    <p>In the autumn of 1964 Penrose was walking in London with a friend, Ivor Robinson, deep in talk. They stopped at a kerb, crossed, and the talk went on. Later that day he noticed that he felt unaccountably happy. He went back through the hours, one by one, looking for the reason, and found it at the crossing. An idea had arrived there and been interrupted by the traffic.</p>
+    <p>The idea was the trapped surface: a region so deep in gravity that even light sent outwards is dragged in. Once one exists, he showed, there is no way back, whatever the shape of the star. He assumed no symmetry and needed no exact solution. He reasoned from the geometry of light. The paper appeared in January 1965 and ran to three pages.</p>
+    <p>Stephen Hawking, then a research student, saw that the argument could be run backwards, to the beginning of the universe. Fifty-five years later, when Penrose was eighty-nine, those three pages won him half of a Nobel Prize. The other half went to Reinhard Genzel and Andrea Ghez, who had found just such an object at the centre of our galaxy.</p>
+  </div>
+  <div class="right">
+    <figure class="plate">
+      <svg viewBox="60 60 1010 1160" role="img" aria-label="Diagram of a collapsing star. Time runs upwards. The star shrinks to a singularity inside a cylinder, the event horizon. Cones of light tip inwards near it.">
+        <image href="../assets/plates/collapse.svg" width="1000" height="1250"/>
+        <g font-size="30" font-style="italic">
+          <text x="500" y="88" text-anchor="middle">singularity</text>
+          <text x="296" y="262" text-anchor="end">event</text><text x="296" y="298" text-anchor="end">horizon</text>
+          <text x="296" y="444" text-anchor="end">trapped</text><text x="296" y="480" text-anchor="end">surface</text>
+          <path d="M306 454H384" stroke="var(--ink)" stroke-width="2"/>
+          <text x="880" y="466" text-anchor="middle">light, tilting in</text>
+          <text x="900" y="806" text-anchor="middle">light, free to leave</text>
+          <text x="196" y="880" text-anchor="end">the</text><text x="196" y="916" text-anchor="end">star</text>
+          <path d="M100 1120V640m-9 16l9-18l9 18" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="118" y="650">time</text>
+        </g>
+      </svg>
+      <figcaption>A star falls in on itself. The small cones show where light can go next. At the horizon their outer edge stands upright, and inside it every direction leads inwards.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Two tiles that never repeat</h2>
+    <p>Bathroom tiles repeat. Slide the pattern along by one tile and it fits over itself. In the early 1970s Penrose wondered whether a few simple shapes could cover an endless floor and never do that, not because you laid them carelessly but because no other way was possible.</p>
+    <p>His first answer needed six shapes, all related to the pentagon. Then he got it down to two. Here they are a fat diamond and a thin one, and there are φ times as many fat ones as thin, the golden ratio, about 1.618.</p>
+    <p>Slide the tracing across the floor and watch. Whole neighbourhoods fall into step, lit in yellow, and between them run lines where the two disagree. Every patch you can find occurs again and again, for ever. The whole never does.</p>
+    <p>It was done for pleasure, and it seemed to be of no use. Then in 1982 Dan Shechtman looked at a rapidly cooled alloy through an electron microscope and saw a symmetry that crystals were supposed to be forbidden. Atoms had been doing something very like it all along. Today we call such materials quasicrystals.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="tiles">
+      <canvas tabindex="0" width="620" height="620" role="img" aria-label="A floor of Penrose tiles with a tracing of the same floor laid over it. Drag it, or use the arrow keys, to slide the tracing."></canvas>
+      <figcaption><output aria-live="polite"></output></figcaption>
+      <div class="tools">
+        <button type="button" data-do="slide">Slide it somewhere</button>
+        <button type="button" data-do="home" class="quiet">Put it back</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Where you meet him</h2>
+    <p>Penrose taught physicists to draw infinity. His diagrams squeeze the whole of space and all of time on to one sheet, and bend everything except the paths of light. They are on blackboards wherever black holes are discussed.</p>
+    <p>He has never minded being alone with an idea. He thinks our Big Bang may have been the far future of an earlier universe. He thinks a mind does something no computer can, and with Stuart Hameroff he has looked for the reason in the quantum physics of the brain. Most physicists and neuroscientists are not persuaded. He goes on, politely, asking what they would put in its place.</p>
+    <ul class="meet">
+      <li><b>In every line of best fit</b> The generalised inverse he described as a student is how software finds the best answer when the data disagree. Statistics, robotics and machine learning lean on it daily.</li>
+      <li><b>Under your feet</b> His tiles pave the entrance to Oxford’s Mathematical Institute and a street in the centre of Helsinki.</li>
+      <li><b>In the picture of a black hole</b> When we look at the dark circle at the heart of a galaxy, we are looking at something he showed had to be possible.</li>
+      <li><b>On the bookshelf</b> <cite>The Emperor’s New Mind</cite> gave general readers the real mathematics, and trusted them with it.</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate">
+      <svg viewBox="40 80 920 920" role="img" aria-label="A diamond filled with curved lines. All of flat space and time is inside it. Light travels along the diagonals.">
+        <image href="../assets/plates/infinity.svg" width="1000" height="1250"/>
+        <g font-size="29" font-style="italic" text-anchor="middle">
+          <text x="500" y="122">the end of time</text>
+          <text x="500" y="982">the beginning of time</text>
+          <text transform="translate(724 318) rotate(45)">where light ends up</text>
+          <text transform="translate(276 318) rotate(-45)">where light ends up</text>
+          <text transform="translate(716 772) rotate(-45)">where light comes from</text>
+          <text transform="translate(284 772) rotate(45)">where light comes from</text>
+        </g>
+      </svg>
+      <figcaption>All of flat space and time on one page. You are at the centre. Dark lines are places, white lines are moments, and the two heavy diagonals are light passing through here and now.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p><a href="https://doi.org/10.1103/PhysRevLett.14.57">Gravitational Collapse and Space-Time Singularities</a>, the three pages of 1965. <a href="https://doi.org/10.1111/j.2044-8295.1958.tb00634.x">Impossible Objects</a>, with Lionel Penrose, 1958. <a href="https://www.nobelprize.org/prizes/physics/2020/penrose/interview/">His Nobel interview</a>, where he tells the story of the crossing. <a href="https://en.wikipedia.org/wiki/Roger_Penrose">Wikipedia</a>, against which most dates here were checked.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. The face was studied from two photographs on Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Roger_Penrose_at_Festival_della_Scienza_Oct_29_2011.jpg">Genoa, 2011</a> and <a href="https://commons.wikimedia.org/wiki/File:Roger_Penrose-6Nov2005_(headshot).jpg">2005</a>. The jacket is invented.</p>
+  </div>
+  <a class="next" href="../thomas-bayes/index.html"><span>Next</span><b>Thomas Bayes</b></a>
+</footer>
+<script src="../assets/book.js"></script>
+<script src="tribar.js"></script>
+<script src="tiles.js"></script>
+</body>
+</html>
