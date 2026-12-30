@@ -1,6 +1,7 @@
 /* Britain.
    The thick-and-thin frame is what printers call an Oxford rule.
    Georgian: Caslon, cut in London in the 1720s.
+   Stuart: the Fell types, bought for the university press at Oxford in the 1670s.
    Modern: lettering in the line of Edward Johnston's alphabet for the London Underground, 1916.
    Everything is scoped to .britain, so nations can share the contents page. */
 
@@ -8,6 +9,9 @@
 .britain :is(.right>*,.portrait){outline:1.5px solid var(--ink);outline-offset:-12px}
 .britain :is(.right>*,.portrait)::before{content:"";position:absolute;inset:7px;border:3px solid var(--ink);pointer-events:none}
 .britain .portrait{padding:13.5px}
+
+.britain.stuart{--title:"Fell","Caslon",serif}
+.britain.stuart h1{letter-spacing:0}
 
 .britain.modern{--title:"Hammersmith","Gill Sans",Cabin,sans-serif}
 .britain.modern h1{letter-spacing:-.025em;line-height:.96}

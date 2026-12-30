@@ -6,6 +6,18 @@
 @font-face{font-family:"Caslon";src:url(fonts/libre-caslon-text-bold.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:"Caslon Display";src:url(fonts/libre-caslon-display.woff2);font-display:swap}
 @font-face{font-family:"Hammersmith";src:url(fonts/hammersmith-one.woff2);font-display:swap}
+@font-face{font-family:"Caslon";src:url(fonts/libre-caslon-text-latin-ext.woff2);font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:"Caslon";src:url(fonts/libre-caslon-text-italic-latin-ext.woff2);font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:"Fell";src:url(fonts/im-fell-double-pica.woff2);font-display:swap}
+@font-face{font-family:"Grenze Gotisch";src:url(fonts/grenze-gotisch.woff2);font-display:swap}
+@font-face{font-family:"Didot";src:url(fonts/gfs-didot.woff2);font-display:swap}
+@font-face{font-family:"Goudy";src:url(fonts/goudy-bookletter-1911.woff2);font-display:swap}
+@font-face{font-family:"Franklin";src:url(fonts/libre-franklin.woff2);font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2);font-display:swap}
+@font-face{font-family:"Tiro";src:url(fonts/tiro-gurmukhi.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+200E-206F}
+@font-face{font-family:"Tiro";src:url(fonts/tiro-gurmukhi-latin-ext.woff2);font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Tiro";src:url(fonts/tiro-gurmukhi-gurmukhi.woff2);font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0A01-0A76,U+200C-200D,U+25CC}
+@font-face{font-family:"Tiro";src:url(fonts/tiro-bangla-bengali.woff2);font-display:swap;unicode-range:U+0980-09FE}
 
 :root{
   color-scheme:light;
@@ -14,7 +26,7 @@
   --ink:#14181b;
   --white:#fbf9ef;
   --rubric:#a3261c;            /* the second colour, used sparingly */
-  --text:"Caslon",Baskerville,Georgia,serif;
+  --text:"Caslon","Tiro",Baskerville,Georgia,serif;
   --title:"Caslon Display","Caslon",Baskerville,Georgia,serif;
   --rule:1.5px solid var(--ink); /* nations replace this with their own */
   --margin:clamp(22px,5vw,84px);
@@ -46,6 +58,7 @@ img,svg,canvas{display:block;max-width:100%}
 /* the particulars */
 .back{display:inline-block;font-size:15px;font-style:italic;margin-bottom:clamp(20px,4.5vh,48px)}
 h1{font:400 clamp(46px,5.4vw,88px)/1 var(--title);letter-spacing:-.012em;text-wrap:balance}
+.native{font:400 clamp(24px,2.2vw,34px)/1.3 "Tiro",var(--text);margin-top:.3em}
 .known{font-size:clamp(19px,1.5vw,23px);line-height:1.42;font-style:italic;margin-top:.8em;max-width:27em;text-wrap:pretty}
 .facts{margin-top:clamp(20px,3.6vh,36px);border-top:var(--rule);font-size:15.5px;line-height:1.5}
 .facts div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
@@ -85,6 +98,9 @@ input[type=range]{appearance:none;flex:1;height:44px;margin:0;background:linear-
 input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--white);border:3px solid var(--ink)}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--white);border:3px solid var(--ink)}
 
+/* a printed sheet laid on the page */
+.sheet{position:relative;background:var(--leaf);width:min(100%,460px);padding:clamp(26px,4vw,46px) clamp(20px,3vw,38px);box-shadow:0 0 0 1.5px var(--ink),7px 8px 0 color-mix(in srgb,var(--ink) 70%,var(--field))}
+
 /* the last page */
 .end{border-top:var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .end>*{padding:48px var(--margin) 56px}
@@ -99,14 +115,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 /* the contents page */
 .contents{position:relative}
 .contents .left{display:flex;flex-direction:column}
-.contents h1{font-size:clamp(58px,8.2vw,136px)}
+.contents h1{font-size:clamp(58px,7.4vw,124px)}
 .contents .known{margin-bottom:auto}
-.names{margin-top:56px;border-top:var(--rule)}
+.names{margin-top:40px;border-top:var(--rule)}
 .names li{border-bottom:1px solid var(--ink)}
-.names a{display:block;padding:20px 0 18px;text-decoration:none}
-.names b{display:block;font-family:var(--title);font-weight:400;font-size:clamp(34px,3.9vw,60px);line-height:1.08}
-.names small{font-size:15.5px;font-style:italic}
-.names .portrait{position:absolute;inset:0 0 auto 50%;height:100vh;min-height:560px;background:var(--field);color:var(--ink);opacity:0;transition:opacity .45s}
+.names a{display:block;padding:9px 0 9px;text-decoration:none}
+.names .text{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px}
+.names b{display:block;font-family:var(--title);font-weight:400;font-size:clamp(26px,2.25vw,36px);line-height:1.2}
+.names small{font-size:14.5px;font-style:italic}
+.names .portrait{position:fixed;inset:0 0 auto 50%;height:100vh;min-height:560px;background:var(--field);color:var(--ink);opacity:0;transition:opacity .45s}
 .names .portrait img{view-transition-name:none}
 .names li:first-child .portrait{opacity:1}
 .names li:is(:hover,:focus-within) .portrait{opacity:1;z-index:1}
@@ -128,6 +145,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .names li{border:0;margin-inline:calc(var(--margin)*-1)}
   .names a{padding:0}
   .names .text{display:block;padding:18px var(--margin) 40px}
+  .names b{font-size:36px}
   .names .portrait{position:static;inset:auto;height:auto;min-height:0;opacity:1}
   .names .portrait figcaption{display:none}
 }

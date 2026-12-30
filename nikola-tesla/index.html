@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB" class="america gilded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikola Tesla</title>
+<meta name="description" content="The life and work of Nikola Tesla, whose alternating current motor turned the modern world.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/america.css">
+<style>
+/* The violet of his own discharges, with the yellow of the spark */
+:root{--field:#b19ad3;--ink:#1c1233;--white:#faf6fb;--rubric:#8c1d5a;--spark:#f0c23a;--frieze:url(../assets/ornaments/kilim.svg)}
+
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html">All names</a>
+    <h1>Nikola Tesla</h1>
+    <p class="native">Никола Тесла</p>
+    <p class="known">He pictured a motor with nothing touching its moving part, and then the world was wired to run it.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>10 July 1856, Smiljan, in the Austrian Empire, now in Croatia</dd></div>
+      <div><dt>Died</dt><dd>7 January 1943, New York, aged 86</dd></div>
+      <div><dt>Nationality</dt><dd>Serbian by family, American by choice. He became a citizen on 30 July 1891.</dd></div>
+      <div><dt>Parents</dt><dd>Milutin Tesla, a Serbian Orthodox priest, and Đuka Mandić, who made her own household tools</dd></div>
+      <div><dt>Studied</dt><dd>Engineering at Graz, without taking a degree</dd></div>
+      <div><dt>Arrived</dt><dd>New York, 1884, to work for Edison</dd></div>
+      <div><dt>Honoured</dt><dd>Edison Medal, 1916. The unit of magnetic field was named the tesla in 1960.</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section>
+        <h2>Inventions</h2>
+        <ul>
+          <li><span class="year">1887</span><span>The induction motor</span></li>
+          <li><span class="year">1891</span><span>The Tesla coil</span></li>
+          <li><span class="year">1896</span><span>Early X-ray pictures</span></li>
+          <li><span class="year">1898</span><span>A boat steered by radio</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Milestones</h2>
+        <ul>
+          <li><span class="year">1893</span><span>The World’s Fair in Chicago, lit by alternating current</span></li>
+          <li><span class="year">1896</span><span>Power from Niagara reaches Buffalo</span></li>
+          <li><span class="year">1899</span><span>Man-made lightning at Colorado Springs</span></li>
+          <li><span class="year">1919</span><span><cite>My Inventions</cite>, his memoir</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/nikola-tesla.svg" alt="Drawing of a slim man in his thirties with a centre parting, a neat moustache and a high white collar, turned towards us" width="1000" height="1135">
+      <figcaption>Drawn after a studio portrait of about 1890. The border is Serbian weaving.</figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>A walk in the park</h2>
+    <p>Everyone’s electric motor had the same weakness. To keep the shaft turning, the current had to be switched back and forth by metal brushes that rubbed, sparked and wore away. Tesla’s professor at Graz told the class there was no way round it. Tesla said there must be. It took him years.</p>
+    <p>By his own account it came to him in Budapest in 1882, walking in the city park with a friend at sunset and reciting Goethe. He stopped, took a stick, and drew it in the sand.</p>
+    <p>Do not switch the current. Use two currents that already rise and fall by themselves, one a step behind the other, and feed them to two pairs of coils set at right angles. Neither magnet moves. But the pull they make together goes smoothly round, like the hand of a clock, and drags the rotor after it. No brushes. No sparks. Nothing touching.</p>
+    <p>Turn the current yourself. Each coil only pushes and pulls along its own line. Watch what they do together.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="field">
+      <svg viewBox="0 0 600 600" role="img" aria-label="Four coils around a needle. Two arrows grow and shrink, and their sum, a third arrow, turns steadily."></svg>
+      <div class="tools"><label for="phase">Turn the current <input id="phase" type="range" min="0" max="720" value="52"></label><button type="button">Let it run</button></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The war of the currents</h2>
+    <p>He arrived in New York in 1884 and went to work for Thomas Edison. It lasted about six months. Edison had bet everything on direct current, which could not travel much more than a mile before the wires ate it up. Tesla’s alternating current could be raised to a high voltage, sent across a country, and brought down again at the door.</p>
+    <p>George Westinghouse bought the patents in 1888. What followed was one of the ugliest quarrels in business. Edison’s side killed animals in public to show how dangerous the rival current was. When Westinghouse ran short of money, Tesla agreed to release him from a royalty that might have made him one of the richest men alive.</p>
+    <p>In 1893 alternating current lit the World’s Fair in Chicago. Three years later it carried the power of Niagara Falls to the city of Buffalo. The argument was over.</p>
+    <p>Why does voltage matter so much? Raise it and see. The power sent is always the same. Only the pressure behind it changes.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="line">
+      <svg viewBox="0 0 600 560" role="img" aria-label="A power line running to a hundred lamps. The higher the voltage, the more lamps are lit."></svg>
+      <div class="tools"><label for="volts">Voltage <input id="volts" type="range" min="0" max="100" value="11"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Lightning indoors</h2>
+    <p>He was a showman, and he had something to show. In lecture halls in New York, London and Paris he held glass tubes that glowed in his hands with no wires attached. In 1898 he steered a small boat around a pool by radio, and some of the audience decided there was a trained monkey inside.</p>
+    <p>In 1899 he built a laboratory on the plain at Colorado Springs, and there he made his own lightning, in bolts reported at well over a hundred feet. One experiment burned out the generator that supplied the town.</p>
+    <p>He came to believe that he could send power, not only messages, through the Earth itself, to anyone, anywhere. J. P. Morgan paid for a great tower at Wardenclyffe on Long Island. Then Marconi sent a signal across the Atlantic with something far cheaper, and the money stopped. The tower was never finished, and in 1917 it was pulled down for scrap.</p>
+    <p>He was wrong about power through the Earth. The physics does not allow it on the scale he hoped. He never accepted that.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="bolt">
+      <svg viewBox="0 0 600 640" role="img" aria-label="A tall coil topped by a metal ring, throwing branching bolts of lightning."></svg>
+      <div class="tools"><button type="button">Strike again</button></div>
+      <figcaption>No two strikes are alike. Each branch here is chosen by chance as it goes, much as a real spark feels its way through air.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Where you meet him</h2>
+    <p>He spent his last years in hotel rooms, moving on when the bills could not be met, and feeding the pigeons of New York. One white one he loved, he said, as a man loves a woman. He died alone in Room 3327 of the Hotel New Yorker, at eighty-six.</p>
+    <p>Legends have grown over him since, of free energy, death rays and stolen papers. He does not need them. This is what is true.</p>
+    <ul class="meet">
+      <li><b>In the wall</b> The current in nearly every socket on Earth alternates. The system of generators, transformers and motors behind it is largely the one he and Westinghouse built.</li>
+      <li><b>In everything that turns</b> Lifts, pumps, factory lines, fans, and many electric cars run on descendants of the motor he drew in the sand.</li>
+      <li><b>In the radio</b> In 1943, months after his death, the Supreme Court struck down key claims of Marconi’s patent, in part because Tesla and others had been there first.</li>
+      <li><b>In the hospital</b> The strength of a scanner is given in teslas.</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate">
+      <svg viewBox="0 0 600 520" role="img" aria-label="Magnetic fields in teslas on a scale where each step is ten times the last: the Earth 0.00005, a fridge magnet 0.005, a hospital scanner 3, the strongest steady magnet 45, a neutron star 100 million.">
+        <g stroke="var(--ink)" stroke-width="1"><path d="M65 40V470M107 40V470M149 40V470M191 40V470M233 40V470M275 40V470M317 40V470M359 40V470M401 40V470M443 40V470M485 40V470M527 40V470M569 40V470" stroke-dasharray="1 6" stroke-linecap="round"/></g>
+        <g fill="var(--ink)"><rect x="30" y="76" width="22" height="26"/><rect x="30" y="160" width="106" height="26"/><rect x="30" y="244" width="223" height="26" fill="var(--rubric)"/><rect x="30" y="328" width="272" height="26"/><rect x="30" y="412" width="539" height="26"/></g>
+        <g font-size="22"><text x="30" y="66">The Earth</text><text x="62" y="97" font-style="italic">0.00005 tesla</text><text x="30" y="150">A fridge magnet</text><text x="146" y="181" font-style="italic">0.005</text>
+        <text x="30" y="234">A hospital scanner</text><text x="263" y="265" font-style="italic">3</text><text x="30" y="318">The strongest steady magnet we can build</text><text x="312" y="349" font-style="italic">45</text>
+        <text x="30" y="402">A neutron star</text><text x="190" y="402" font-style="italic">about 100,000,000</text></g>
+      </svg>
+      <figcaption>The tesla, his unit. Each dotted line is ten times the one before it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p><a href="https://www.gutenberg.org/ebooks/search/?query=nikola+tesla">His lectures and articles</a>, free at Project Gutenberg. <cite>My Inventions</cite>, 1919, his own account, to be enjoyed with some caution. W. Bernard Carlson, <cite>Tesla: Inventor of the Electrical Age</cite>, 2013, the most careful biography. <a href="https://en.wikipedia.org/wiki/Nikola_Tesla">Wikipedia</a>, against which most dates here were checked.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. The face was studied from a photograph by Napoleon Sarony’s studio, New York.</p>
+  </div>
+  <a class="next" href="../albert-einstein/index.html"><span>Next</span><b>Albert Einstein</b></a>
+</footer>
+<script src="../assets/book.js"></script>
+<script src="field.js"></script>
+<script src="line.js"></script>
+<script src="bolt.js"></script>
+</body>
+</html>

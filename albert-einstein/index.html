@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-GB" class="switzerland">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albert Einstein</title>
+<meta name="description" content="The life and work of Albert Einstein, who found that time is not the same for everyone.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/switzerland.css">
+<style>
+/* Grey, black, white and one red */
+:root{--field:#b9bdbb;--ink:#16181a;--white:#ffffff;--rubric:#d52b1e;--frieze:url(../assets/ornaments/clocks.svg);--frieze-repeat:round}
+#lens canvas{touch-action:none;cursor:grab;width:min(100%,620px,66vh);aspect-ratio:1}
+#lens canvas:active{cursor:grabbing}
+.poster{background:var(--rubric);color:var(--white);width:min(100%,520px);aspect-ratio:5/6;padding:26px;display:flex;flex-direction:column;font-family:var(--title)}
+.poster .big{font-size:clamp(96px,13.4vw,206px);line-height:.8;letter-spacing:-.07em;margin:0 0 auto -.05em;white-space:nowrap}
+.poster .de{font-size:clamp(19px,1.75vw,27px);line-height:1.16;letter-spacing:-.025em;width:82%}
+.poster .src{font-size:14.5px;line-height:1.35;margin-top:22px}
+.sum{width:100%;font-family:var(--title)}
+.sum p{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:16px;border-top:3px solid var(--ink);padding:12px 0 16px}
+.sum b{font-weight:400;font-size:clamp(84px,11.5vw,172px);line-height:.8;letter-spacing:-.065em;font-variant-numeric:lining-nums}
+.sum span{font-size:clamp(16px,1.4vw,20px);line-height:1.2;letter-spacing:-.02em}
+.sum .total{border-color:var(--rubric);color:var(--rubric)}
+@media(max-width:860px){.poster .big{font-size:33vw}.sum b{font-size:24vw}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html">All names</a>
+    <h1>Albert Einstein</h1>
+    <p class="known">A clerk in a Swiss patent office, who found that time is not the same for everyone.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>14 March 1879, Ulm, Germany</dd></div>
+      <div><dt>Died</dt><dd>18 April 1955, Princeton, New Jersey, aged 76</dd></div>
+      <div><dt>Nationality</dt><dd>Swiss from 1901 until his death. German by birth, which he gave up at sixteen, and American from 1940.</dd></div>
+      <div><dt>Family</dt><dd>Hermann Einstein and Pauline Koch. He married Mileva Marić, 1903, and Elsa Löwenthal, 1919.</dd></div>
+      <div><dt>Studied</dt><dd>The Swiss Federal Polytechnic, Zurich</dd></div>
+      <div><dt>Worked</dt><dd>Patent Office, Bern, 1902 to 1909; Zurich; Prague; Berlin; Institute for Advanced Study, Princeton, from 1933</dd></div>
+      <div><dt>Prize</dt><dd>Nobel Prize in Physics for 1921, for the photoelectric effect. Not for relativity.</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section>
+        <h2>Discoveries</h2>
+        <ul>
+          <li><span class="year">1905</span><span>Light comes in packets</span></li>
+          <li><span class="year">1905</span><span>Proof that atoms are real</span></li>
+          <li><span class="year">1905</span><span>Special relativity</span></li>
+          <li><span class="year">1905</span><span>Mass is energy</span></li>
+          <li><span class="year">1915</span><span>General relativity</span></li>
+          <li><span class="year">1917</span><span>The principle of the laser</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Writings</h2>
+        <ul>
+          <li><span class="year">1905</span><span>Four papers in <cite>Annalen der Physik</cite></span></li>
+          <li><span class="year">1916</span><span><cite>Relativity: The Special and the General Theory</cite>, for everyone</span></li>
+          <li><span class="year">1938</span><span><cite>The Evolution of Physics</cite>, with Leopold Infeld</span></li>
+          <li><span class="year">1939</span><span>The letter to President Roosevelt</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/albert-einstein.svg" alt="Drawing of an old man with a cloud of white hair, a white moustache and kind tired eyes, in a heavy buttoned coat" width="1000" height="1135">
+      <figcaption>Drawn after a photograph of 1947. The clocks in the border do not agree, and all of them are right.</figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The patent clerk</h2>
+    <p>In 1905 Albert Einstein was twenty-six, with a wife, a baby and a job examining patents in Bern. No university had wanted him. That year, in his spare time, he sent four papers to a journal, and physics has been divided into before and after ever since.</p>
+    <p>One of them began with a question he had carried since he was sixteen. What would you see if you could ride beside a beam of light? The answer turned out to be that you never can. Light passes everyone at the same speed, however fast they are going themselves.</p>
+    <p>Take that seriously and something has to give. Picture a clock made of two mirrors, with a flash of light bouncing between them: up, down, tick. Now let the clock fly past. The light has to travel slantwise, which is further. Its speed cannot change. So each tick takes longer.</p>
+    <p>It is not the clock that is slow. It is time.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="clock">
+      <svg viewBox="0 0 600 560" role="img" aria-label="Two light clocks. The one that moves ticks more slowly, because its light has further to go."></svg>
+      <div class="tools"><label for="speed">Speed <input id="speed" type="range" min="0" max="99" value="80"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The happiest thought</h2>
+    <p>In 1907, in his chair at the patent office, it struck him that a man falling from a roof does not feel his own weight. He later called it the happiest thought of his life. If falling cancels gravity, perhaps gravity is not a force at all.</p>
+    <p>It took eight years to find out what it was instead. He had skipped the mathematics lectures he now needed, and his old classmate Marcel Grossmann had to teach him the geometry of curved surfaces. In November 1915, in Berlin, in the middle of a war, he had it. Matter bends space and time. Things fall because they follow the bend.</p>
+    <p>If so, light should bend too. In May 1919 a British expedition, led by a Quaker, set out to test the idea of a man in Berlin, six months after the two countries had stopped killing each other. During a total eclipse they photographed the stars beside the Sun. The stars had moved.</p>
+    <p>Drag the dark mass across the sky, and pass it in front of the bright galaxy. Line them up exactly and you will see a ring. Telescopes now find such rings all over the sky. They are named after him.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="lens">
+      <canvas tabindex="0" width="620" height="620" role="img" aria-label="A field of stars seen through a heavy dark mass that bends their light. Drag the mass, or use the arrow keys."></canvas>
+      <figcaption>Each point of light is moved exactly as far as his equations say.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Fame, and what he did with it</h2>
+    <p>He woke in November 1919 to find himself the most famous scientist in the world, and never quite got over it. He used the fame. He spoke for peace, for Jewish refugees, and in America for the civil rights of his Black neighbours, when few men in his position would.</p>
+    <p>In 1933 the Nazis took his house and burned his books. He was in America, and did not go back. In 1939 he signed a letter warning President Roosevelt that Germany might build an atomic bomb. He had no part in making one. At the end of his life he called that letter the one great mistake he had made, though he could still give the reason for it.</p>
+    <p>He was easier to love from a distance. Mileva Marić, who had studied physics beside him, was left with two sons, one of them gravely ill. Their first child, a daughter, disappears from the letters in 1903, and nobody knows what became of her.</p>
+    <p>He helped to invent quantum physics and then refused to believe that chance lay at the bottom of it. He argued the point with Niels Bohr for thirty years. The experiments have sided with Bohr.</p>
+  </div>
+  <div class="right">
+    <figure class="plate">
+      <div class="poster" role="img" aria-label="Poster in German: If a body gives off the energy L in the form of radiation, its mass diminishes by L over V squared. Annalen der Physik, 1905.">
+        <p class="big">L<span>/</span>V²</p>
+        <p class="de" lang="de">Gibt ein Körper die Energie L in Form von Strahlung ab, so verkleinert sich seine Masse um L/V².</p>
+        <p class="src">Annalen der Physik<br>Bern, September 1905</p>
+      </div>
+      <figcaption>The most famous equation in the world, as he first wrote it. <i>If a body gives off the energy L in the form of radiation, its mass diminishes by L/V².</i> Call the energy <i>E</i>, the mass <i>m</i> and the speed of light <i>c</i>, and it is <i>E = mc²</i>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Where you meet him</h2>
+    <p>Relativity sounds like something that happens to other people. It is in your pocket. The satellites that tell your phone where it is carry clocks, and those clocks do not keep time with yours. They move fast, which slows them. They sit higher up, where gravity is weaker, and that speeds them more. Unless Einstein is allowed for, the map drifts by kilometres a day.</p>
+    <ul class="meet">
+      <li><b>In the camera and the solar panel</b> Both turn light into electricity one packet at a time. That was the paper that won the Nobel Prize.</li>
+      <li><b>In every laser</b> From eye surgery to the supermarket till. He described in 1917 how light could be made to call out more light like itself.</li>
+      <li><b>In medicine</b> A PET scan works by watching matter turn into light.</li>
+      <li><b>In the ripples</b> In September 2015 two detectors felt space itself shake, from a pair of black holes that had collided over a billion years ago. He had predicted such waves in 1916, and doubted anyone would ever catch one.</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate">
+      <div class="sum" role="img" aria-label="Each day a satellite clock gains 45 microseconds from weaker gravity and loses 7 from its speed. It runs 38 microseconds fast.">
+        <p><b>+45</b><span>weaker gravity<br>up there</span></p>
+        <p><b>−7</b><span>the speed<br>of the satellite</span></p>
+        <p class="total"><b>38</b><span>millionths of a second<br>fast, every day</span></p>
+      </div>
+      <figcaption>What happens to a clock on a navigation satellite, in microseconds a day. In 38 microseconds light travels more than eleven kilometres.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p><a href="https://einsteinpapers.press.princeton.edu/">The Collected Papers</a>, free to read in German and English. <a href="https://www.gutenberg.org/ebooks/5001"><cite>Relativity</cite></a>, his own short book for general readers. <a href="https://en.wikipedia.org/wiki/Albert_Einstein">Wikipedia</a>, against which most dates here were checked.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. The face was studied from a photograph taken in Princeton in 1947 by Orren Jack Turner. The page is Swiss because he was, for longer than he was anything else.</p>
+  </div>
+  <a class="next" href="../roger-penrose/index.html"><span>Next</span><b>Roger Penrose</b></a>
+</footer>
+<script src="../assets/book.js"></script>
+<script src="clock.js"></script>
+<script src="lens.js"></script>
+</body>
+</html>

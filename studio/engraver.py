@@ -214,6 +214,35 @@ class Plate:
             b = a+length*self.rng.uniform(.6, 1.1)*np.array([d[0]+lift*d[1], d[1]-lift*abs(d[0])])
             self.line([a, (a+b)/2+[0, -.8], b], [1.2, 2.3, .7], taper=4)
 
+    def skin(self, region, form):
+        """Flesh: lines that wrap the form, crossed where the shadow is deep."""
+        self.hatch(region, YY*.97-XX*.24-form, 6.2)
+        self.hatch(region, XX*.86+YY*.52+form*.5, 6.6, dark=(.62, 1.15), white=False, most=.6)
+
+    def cloth(self, region, centre, slope=.46, soft=120, sway=(14, 9), gap=6.6, light=(.2, 0)):
+        """Heavy cloth hanging from the shoulders either side of `centre`."""
+        w = sway[0]*np.sin((XX-160)/95)+sway[1]*np.sin((XX+YY*.4)/61)
+        self.hatch(region, YY*.84-np.sqrt((XX-centre)**2+soft**2)*slope+w, gap, light=light)
+        self.hatch(region, XX*.95+YY*.16*np.tanh((XX-centre)/80)-w*.6, gap*1.06, dark=(.66, 1.12), white=False, most=.72)
+
+    def temper(self, region, top=.6, keep=.35):
+        """Hold back the deepest shadow on a face so the eyes can still be read."""
+        t = self.tone
+        self.tone = np.where((region > .5) & (t > top), top+(t-top)*keep, t)
+
+    def vignette(self, side=70):
+        """Let the drawing die away at the bottom and the edges, as engraved portraits do."""
+        low = gaussian_filter(1-np.clip((YY-1010-70*np.cos((XX-500)/210))/190, 0, 1), 8)
+        self.tone = .38+(self.tone-.38)*low*np.clip(XX/side, 0, 1)*np.clip((W-XX)/side, 0, 1)
+
+    def folds(self, strokes, inside):
+        for pts, w, a in strokes:
+            self.shade(trail(pts, w, np.mean(w)*.43), a, inside)
+
+    def lines(self, *strokes, white=False, taper=14):
+        for pts, w in strokes:
+            self.line(pts, w, white, taper)
+
     def air(self, sitter):
         """The shadowed air behind the sitter, the same in every portrait."""
         keep = self.tone

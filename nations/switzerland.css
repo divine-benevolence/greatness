@@ -1,0 +1,16 @@
+/* Switzerland.
+   The International Style of Basel and Zurich: one sans serif, everything ranged left,
+   no ornament, and a grid. Here the grid is left showing. */
+
+.switzerland{--title:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--rule:3px solid var(--rubric)}
+.switzerland h1{letter-spacing:-.045em;line-height:.92}
+.switzerland :is(.essay h2,.lists h2,.meet b,.next b){letter-spacing:-.03em}
+.switzerland .essay h2+p::first-letter{font:inherit;float:none;padding:0;color:inherit}
+.switzerland .essay h2+p{font-size:1.16em;line-height:1.5}
+.switzerland .essay h2+p+p{text-indent:0;margin-top:1em}
+.switzerland :is(.right>*,.portrait){background-image:repeating-linear-gradient(90deg,#0000 0 calc(25% - 1px),color-mix(in srgb,var(--ink) 26%,transparent) calc(25% - 1px) 25%)}
+.switzerland figcaption{text-align:left;font-style:normal;width:100%}
+.switzerland .portrait figcaption{padding:12px 24px 20px;border-top:3px solid var(--rubric)}
+.switzerland .plate{align-items:flex-start}
+.switzerland .plate .tools{justify-content:flex-start}
+@media(max-width:860px){.switzerland :is(.right>*,.portrait){position:relative}}

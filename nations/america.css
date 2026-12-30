@@ -1,0 +1,26 @@
+/* America.
+   Gilded: a face by Frederic Goudy, 1911, inside the notched corners of a share certificate.
+   Space: Franklin Gothic, cut in New Jersey in 1902, and the black band that has headed
+   every National Park leaflet since 1977, the year the Voyagers were launched. */
+
+.america{--rule:4px solid var(--ink)}
+.america :is(.right>*,.portrait){--line:3px}
+.america .portrait{padding:13px}
+
+.america.gilded{--title:"Goudy","Goudy Old Style",Georgia,serif;--rule:3px solid var(--ink)}
+.america.gilded :is(.right>*,.portrait)::before{content:"";position:absolute;inset:7px;border:3px solid var(--ink);pointer-events:none}
+.america.gilded :is(.right>*,.portrait)::after{content:"";position:absolute;inset:7px;pointer-events:none;
+  --q:var(--field) 0 17px,var(--ink) 17.5px 20.5px,#0000 21px;
+  background:radial-gradient(circle at 0 0,var(--q)) 0 0,radial-gradient(circle at 100% 0,var(--q)) 100% 0,radial-gradient(circle at 0 100%,var(--q)) 0 100%,radial-gradient(circle at 100% 100%,var(--q)) 100% 100%;
+  background-size:22px 22px;background-repeat:no-repeat}
+.america.gilded .portrait{padding:30px 32px}
+.america.gilded h1{letter-spacing:-.01em}
+
+.america.space{--title:"Franklin","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif}
+.america.space h1{letter-spacing:-.035em;line-height:.94}
+.america.space :is(.essay h2,.lists h2,.meet b,.next b){letter-spacing:-.022em}
+.america.space :is(.right>*,.portrait)::before{content:var(--band,"");position:absolute;inset:0 0 auto;height:50px;background:var(--ink);color:var(--white);
+  font:19px/50px var(--title);letter-spacing:-.01em;padding-left:24px;text-align:left}
+.america.space .plate{padding-top:74px}
+.america.space .portrait{padding:50px 0 0}
+@media(max-width:860px){.america :is(.right>*,.portrait){position:relative}.america.space .portrait{padding-top:50px}.america.gilded .portrait{padding:22px}}

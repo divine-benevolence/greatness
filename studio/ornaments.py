@@ -65,3 +65,52 @@ def rhombs(ink, a, b, length=2600, height=48, side=30):
 
 flowers('#10211f', '#f7f5ea')
 rhombs('#0d1b38', '#f4c93c', '#fbf8ec')
+
+
+def write(name, w, body):
+    (OUT/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="48" viewBox="0 0 {w} 48">{body}</svg>\n')
+
+
+RAINBOW = ['#b3202a', '#d9641e', '#e8b81c', '#3d8a45', '#2f74b5', '#3b3f94', '#6d3a8c']
+
+
+def spectrum(ink, light):
+    """Newton: white light split by a prism, gathered, and white again."""
+    s = f'<rect width="216" height="48" fill="{ink}"/><path d="M0 24H62M154 24H216" stroke="{light}" stroke-width="3.5"/>'
+    for i, c in enumerate(RAINBOW):
+        y = 8+i*5.3
+        s += f'<path d="M66 24L108 {y:.1f}L150 24" fill="none" stroke="{c}" stroke-width="4.6"/>'
+    for x in (64, 152):
+        s += f'<path d="M{x} 7L{x+19} 40H{x-19}z" fill="{ink}" fill-opacity=".55" stroke="{light}" stroke-width="2.4" stroke-linejoin="round"/>'
+    write('spectrum', 216, s)
+
+
+def kilim(ink, light, spark):
+    """Tesla: the stepped zigzag of Serbian weaving, which is also lightning."""
+    u, s = 4, ''
+    def cell(x, y, w, h, c): return f'<rect x="{x*u}" y="{y*u}" width="{w*u}" height="{h*u}" fill="{c}"/>'
+    s += cell(0, 0, 24, 12, ink)
+    for i in range(24):
+        k = i % 12; y = k if k < 6 else 11-k
+        s += cell(i, y+2, 1, 3, spark) + cell(i, y+3, 1, 1, light)
+    for cx in (0, 12, 24):
+        for d in range(3): s += cell(cx-2+d, 9+d-0, 4-2*d if d < 2 else 0, 1, light)
+    for cx in (6, 18):
+        for d in range(3): s += cell(cx-3+d, d, 6-2*d, 1, light)
+    write('kilim', 96, s)
+
+
+def clocks(ink, light, red):
+    """Einstein: a row of clocks that cannot agree."""
+    s = ''
+    for i in range(12):
+        x, m = 24+48*i, 7*i+i*i/3
+        ticks = ''.join(f'<path d="M0-18V-{12 if k % 3 == 0 else 15}" transform="rotate({k*30})"/>' for k in range(12))
+        s += (f'<g transform="translate({x} 24)" stroke="{ink}" fill="none"><circle r="20.5" fill="{light}" stroke-width="2"/><g stroke-width="2.2">{ticks}</g>'
+              f'<path d="M0 3V-9.5" stroke-width="3.6" transform="rotate({300+m/2:.1f})"/><path d="M0 4V-15" stroke-width="2.6" transform="rotate({m*6:.1f})"/><circle r="2.2" fill="{red}" stroke="none"/></g>')
+    write('clocks', 576, s)
+
+
+spectrum('#2a0f14', '#fbf3ea')
+kilim('#1c1233', '#faf6fb', '#f0c23a')
+clocks('#16181a', '#ffffff', '#d52b1e')
