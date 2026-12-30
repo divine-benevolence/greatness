@@ -66,6 +66,7 @@ h1{font:400 clamp(46px,5.4vw,88px)/1 var(--title);letter-spacing:-.012em;text-wr
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 36px;margin-top:28px;font-size:15.5px;line-height:1.45}
 .lists h2{font:400 23px/1.2 var(--title);color:var(--rubric);margin-bottom:8px}
 .lists li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;padding:3px 0}
+.lists .plain{display:block}
 .lists .wide{grid-column:1/-1}
 .year{font-variant-numeric:oldstyle-nums}
 
@@ -116,13 +117,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 /* the contents page */
 .contents{position:relative}
 .contents .left{display:flex;flex-direction:column}
-.contents h1{font-size:clamp(58px,7.4vw,124px)}
+.contents h1{font-size:clamp(58px,6.6vw,116px)}
 .contents .known{margin-bottom:auto}
-.names{margin-top:40px;border-top:var(--rule)}
+.names{margin-top:28px;border-top:var(--rule)}
 .names li{border-bottom:1px solid var(--ink)}
-.names a{display:block;padding:9px 0 9px;text-decoration:none}
+.names a{display:block;padding:7px 0;text-decoration:none}
 .names .text{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px}
-.names b{display:block;font-family:var(--title);font-weight:400;font-size:clamp(26px,2.25vw,36px);line-height:1.2}
+.names b{display:block;font-family:var(--title);font-weight:400;font-size:clamp(24px,2.05vw,34px);line-height:1.2}
 .names small{font-size:14.5px;font-style:italic}
 .names .portrait{position:fixed;inset:0 0 auto 50%;height:100vh;min-height:560px;background:var(--field);color:var(--ink);opacity:0;transition:opacity .45s}
 .names .portrait img{view-transition-name:none}

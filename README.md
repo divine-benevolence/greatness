@@ -2,10 +2,13 @@
 
 A book of people who changed how the rest of us think. Each one gets two facing pages: the life on the left, a drawn portrait on the right. Scroll, and the essay follows, with a working plate beside every chapter.
 
-| | |
-|---|---|
-| <img src="assets/portraits/thomas-bayes.svg" width="300" alt="Engraved portrait of Thomas Bayes"> | <img src="assets/portraits/roger-penrose.svg" width="300" alt="Engraved portrait of Roger Penrose"> |
-| [Thomas Bayes](thomas-bayes/index.html), who worked out how to change your mind | [Roger Penrose](roger-penrose/index.html), who draws what cannot be seen |
+**[Read it here](https://divine-benevolence.github.io/greatness/)**
+
+| | | | |
+|:-:|:-:|:-:|:-:|
+| <a href="https://divine-benevolence.github.io/greatness/johannes-kepler/index.html"><img src="assets/portraits/johannes-kepler.svg" width="190" alt="Engraved portrait of Johannes Kepler"></a><br><b>Johannes Kepler</b><br>three laws for everything that circles | <a href="https://divine-benevolence.github.io/greatness/isaac-newton/index.html"><img src="assets/portraits/isaac-newton.svg" width="190" alt="Engraved portrait of Isaac Newton"></a><br><b>Isaac Newton</b><br>one rule for the apple and the Moon | <a href="https://divine-benevolence.github.io/greatness/thomas-bayes/index.html"><img src="assets/portraits/thomas-bayes.svg" width="190" alt="Engraved portrait of Thomas Bayes"></a><br><b>Thomas Bayes</b><br>how to change your mind | <a href="https://divine-benevolence.github.io/greatness/nikola-tesla/index.html"><img src="assets/portraits/nikola-tesla.svg" width="190" alt="Engraved portrait of Nikola Tesla"></a><br><b>Nikola Tesla</b><br>a magnet that turns while standing still |
+| <a href="https://divine-benevolence.github.io/greatness/rabindranath-tagore/index.html"><img src="assets/portraits/rabindranath-tagore.svg" width="190" alt="Engraved portrait of Rabindranath Tagore"></a><br><b>Rabindranath Tagore</b><br>where the mind is without fear | <a href="https://divine-benevolence.github.io/greatness/marie-curie/index.html"><img src="assets/portraits/marie-curie.svg" width="190" alt="Engraved portrait of Marie Curie"></a><br><b>Marie Curie</b><br>a light that needed no lamp | <a href="https://divine-benevolence.github.io/greatness/albert-einstein/index.html"><img src="assets/portraits/albert-einstein.svg" width="190" alt="Engraved portrait of Albert Einstein"></a><br><b>Albert Einstein</b><br>time is not the same for everyone | <a href="https://divine-benevolence.github.io/greatness/bhagat-puran-singh/index.html"><img src="assets/portraits/bhagat-puran-singh.svg" width="190" alt="Engraved portrait of Bhagat Puran Singh"></a><br><b>Bhagat Puran Singh</b><br>a garland of a child’s arms |
+| <a href="https://divine-benevolence.github.io/greatness/roger-penrose/index.html"><img src="assets/portraits/roger-penrose.svg" width="190" alt="Engraved portrait of Roger Penrose"></a><br><b>Roger Penrose</b><br>how to draw what cannot be seen | <a href="https://divine-benevolence.github.io/greatness/sant-singh-maskeen/index.html"><img src="assets/portraits/sant-singh-maskeen.svg" width="190" alt="Engraved portrait of Sant Singh Maskeen"></a><br><b>Sant Singh Maskeen</b><br>one line at a time | <a href="https://divine-benevolence.github.io/greatness/carl-sagan/index.html"><img src="assets/portraits/carl-sagan.svg" width="190" alt="Engraved portrait of Carl Sagan"></a><br><b>Carl Sagan</b><br>a way for the cosmos to know itself |  |
 
 Open `index.html` in a browser. There is nothing to install or build.
 
@@ -17,11 +20,20 @@ Open `index.html` in a browser. There is nothing to install or build.
 | Frame, rules and lettering | `nations/britain.css` | The country, and the period within it |
 | Page colour, second colour, border | The `<style>` at the top of the person's page | The person |
 
-Britain has the thick-and-thin frame printers call an Oxford rule. Within it, Bayes has Caslon lettering, printer's flowers and Georgian verditer. Penrose has lettering in the London Underground tradition, paperback blue, and a border of his own tiles that never repeats.
+| Nation | Voice | People and borders |
+|---|---|---|
+| Britain | The Oxford rule. Fell types, Caslon, or Underground lettering, by period | Newton: light split and joined again. Bayes: printer's flowers. Penrose: his own tiles, which never repeat |
+| Germany | A woodcut frame and a modern blackletter | Kepler: the five regular solids |
+| Switzerland | One sans serif, everything ranged left, the grid showing | Einstein: clocks that disagree |
+| France | Didot, inside a Metro arch | Curie: a Polish paper-cut |
+| America | Goudy and a share certificate, or Franklin Gothic and a park leaflet | Tesla: Serbian weaving. Sagan: the Arecibo message, bit for bit |
+| India | The name in its own script first | Tagore: alpana. Bhagat Puran Singh: phulkari. Maskeen: flowers in marble |
+
+A page follows the country the person belonged to. Where that is more than one, the border carries the other.
 
 ## Editing
 
-The words are plain HTML in `thomas-bayes/index.html` and `roger-penrose/index.html`. The working plates are the small `.js` files beside them.
+The words are plain HTML in each person's `index.html`. The working plates are the small `.js` files beside them.
 
 ## Adding someone
 
@@ -29,7 +41,7 @@ The words are plain HTML in `thomas-bayes/index.html` and `roger-penrose/index.h
 2. Choose the three colours and the border in its `<style>`.
 3. For a new country, add `nations/<country>.css`, scoped to a class of that name, and put the class on `<html>`. `britain.css` is the pattern to follow.
 4. Draw the portrait (below).
-5. Add an `<li>` to `index.html`, and point the last page's "Next" at them.
+5. Add an `<li>` to `index.html`, in order of birth, and link the nation's stylesheet there if it is new. Point the "Next" of the person before at them, and theirs at the person after.
 
 ## Drawing a portrait
 
@@ -41,12 +53,14 @@ cd studio
 python3 bayes.py /tmp        # writes the SVG, and a proof to look at in /tmp
 ```
 
-Start from `bayes.py` or `penrose.py`. Set the silhouettes first, then the shadows, then the eyes, and look at the proof often. `ornaments.py` makes the borders and `plates.py` the two engraved diagrams.
+Start from whichever existing script is closest: `einstein.py` for white hair, `kepler.py` for a beard, `maskeen.py` for a dastar, `curie.py` for hair worn up. Set the silhouettes first, then the shadows, then the eyes, and look at the proof often. `ornaments.py` makes the borders and `plates.py` two of the engraved diagrams.
 
 ## House rules for the writing
 
 - Say what is not known. Bayes's portrait may not be Bayes, and the page says so.
 - Check every date against a source, and link the original work.
 - Give the person's real idea, in a form the reader can try.
+- Tell the hard parts too, briefly and fairly.
+- Set scripture and names letter for letter, and check them with someone who reads the script.
 
-The typefaces are Libre Caslon and Hammersmith One, under the SIL Open Font License (`assets/fonts`).
+The typefaces are all under the SIL Open Font License, and their licences are in `assets/fonts`.

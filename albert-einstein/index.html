@@ -12,8 +12,8 @@
 :root{--field:#b9bdbb;--ink:#16181a;--white:#ffffff;--rubric:#d52b1e;--frieze:url(../assets/ornaments/clocks.svg);--frieze-repeat:0 0 round}
 #lens canvas{touch-action:none;cursor:grab;width:min(100%,620px,66vh);aspect-ratio:1}
 #lens canvas:active{cursor:grabbing}
-.poster{background:var(--rubric);color:var(--white);width:min(100%,520px);aspect-ratio:5/6;padding:26px;display:flex;flex-direction:column;font-family:var(--title)}
-.poster .big{font-size:clamp(96px,13.4vw,206px);line-height:.8;letter-spacing:-.07em;margin:0 0 auto -.05em;white-space:nowrap}
+.poster{background:var(--rubric);color:var(--white);width:min(100%,520px,56vh);aspect-ratio:5/6;padding:26px;display:flex;flex-direction:column;font-family:var(--title)}
+.poster .big{font-size:min(13.4vw,22vh,206px);line-height:.8;letter-spacing:-.07em;margin:0 0 auto -.05em;white-space:nowrap}
 .poster .de{font-size:clamp(19px,1.75vw,27px);line-height:1.16;letter-spacing:-.025em;width:82%}
 .poster .src{font-size:14.5px;line-height:1.35;margin-top:22px}
 .sum{width:100%;font-family:var(--title)}
@@ -21,7 +21,7 @@
 .sum b{font-weight:400;font-size:clamp(84px,11.5vw,172px);line-height:.8;letter-spacing:-.065em;font-variant-numeric:lining-nums}
 .sum span{font-size:clamp(16px,1.4vw,20px);line-height:1.2;letter-spacing:-.02em}
 .sum .total{border-color:var(--rubric);color:var(--rubric)}
-@media(max-width:860px){.poster .big{font-size:33vw}.sum b{font-size:24vw}}
+@media(max-width:860px){.poster{width:min(100%,520px)}.poster .big{font-size:33vw}.sum b{font-size:24vw}}
 </style>
 </head>
 <body>
@@ -161,7 +161,7 @@
     <h2>The drawing</h2>
     <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. The face was studied from a photograph taken in Princeton in 1947 by Orren Jack Turner. The page is Swiss because he was, for longer than he was anything else.</p>
   </div>
-  <a class="next" href="../roger-penrose/index.html"><span>Next</span><b>Roger Penrose</b></a>
+  <a class="next" href="../bhagat-puran-singh/index.html"><span>Next</span><b>Bhagat Puran Singh</b></a>
 </footer>
 <script src="../assets/book.js"></script>
 <script src="clock.js"></script>
