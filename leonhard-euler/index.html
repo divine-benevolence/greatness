@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB" class="switzerland enlightenment">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leonhard Euler</title>
+<meta name="description" content="The life and work of Leonhard Euler, who wrote more mathematics than anyone in history, half of it blind.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/switzerland.css">
+<style>
+/* The rose of a Basel pastel, and violet ink */
+:root{--field:#cf93b8;--ink:#26133a;--white:#fffaf6;--rubric:#a01f45;--frieze:url(../assets/ornaments/bridges.svg);--frieze-repeat:0 0 round}
+.tools button[aria-pressed=false]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#bridges [role=button]{cursor:pointer}
+#solids .tools:first-child{gap:6px}
+#solids .tools:first-child button{padding:0 13px}
+.enlightenment .essay blockquote{padding:0;text-align:center;font:400 34px/1.2 var(--title);margin:.7em 0}
+.essay sup{line-height:0;font-size:.66em}
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html#names">All names</a>
+    <h1>Leonhard Euler</h1>
+    <p class="known">He wrote more mathematics than anyone who has ever lived, and about half of it after he went blind.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>15 April 1707, Basel</dd></div>
+      <div><dt>Died</dt><dd>18 September 1783, St Petersburg, aged 76</dd></div>
+      <div><dt>Nationality</dt><dd>Swiss, though he left at twenty and never came back</dd></div>
+      <div><dt>Family</dt><dd>Paul, a pastor, and Marguerite Brucker. He married Katharina Gsell. Of their thirteen children, five grew up.</dd></div>
+      <div><dt>Taught by</dt><dd>Johann Bernoulli, on Saturday afternoons</dd></div>
+      <div><dt>Worked at</dt><dd>The academies of St Petersburg, Berlin, and St Petersburg again</dd></div>
+      <div><dt>Said to have been</dt><dd>Kind, and hard to interrupt. He could work with a child on his knee and a cat on his shoulder.</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section>
+        <h2>Ideas</h2>
+        <ul>
+          <li><span class="year">1735</span><span>The seven bridges</span></li>
+          <li><span class="year">1735</span><span>The sum of all the squares</span></li>
+          <li><span class="year">1744</span><span>The shortest and the least</span></li>
+          <li><span class="year">1748</span><span>The circle in the exponential</span></li>
+          <li><span class="year">1750</span><span>Faces, edges and corners</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Books</h2>
+        <ul>
+          <li><span class="year">1736</span><span><cite>Mechanica</cite></span></li>
+          <li><span class="year">1748</span><span><cite>Introduction to the Analysis of the Infinite</cite></span></li>
+          <li><span class="year">1768</span><span><cite>Letters to a German Princess</cite></span></li>
+          <li><span class="year">1770</span><span><cite>Elements of Algebra</cite>, dictated</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/leonhard-euler.svg" alt="Drawing of a man of forty-six in a loose silk cap and a striped dressing gown. His left eye looks at something above us. His right eye is half closed and dim." width="1000" height="1135">
+      <figcaption>Drawn after the pastel by Emanuel Handmann, Basel, 1753. The eye that has failed is on our left. The border is a river with seven bridges.</figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>A walk in Königsberg</h2>
+    <p>The city of Königsberg stood on a river, with two islands and seven bridges. On Sundays, people tried to take a walk that crossed every bridge once and none of them twice. Nobody managed it, and nobody knew why.</p>
+    <p>Euler was in St Petersburg and had never been there. He looked at the question and threw nearly all of it away. The streets do not matter, nor how long the bridges are, nor what shape the islands. The only thing that matters is what is joined to what.</p>
+    <p>Then it is easy. Each time you come to a piece of land by a bridge, you must leave by another. So the bridges at each place are used up in pairs, except where you start and where you stop. Here all four places have an odd number. It cannot be done.</p>
+    <p>He thought it had little to do with mathematics. It was the first theorem of a new kind of geometry, without lengths or angles. Your route across a city, the web, and the map of who knows whom are all worked out with it.</p>
+    <p>Two of the bridges were bombed in 1944. With five, there is a way.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="bridges">
+      <svg viewBox="0 0 600 470" role="group" aria-label="A river with two islands and seven bridges. Choose a bridge to walk over it."></svg>
+      <div class="tools"><button type="button" data-do="again">Begin again</button><button type="button" data-do="now" class="quiet">As it is today</button></div>
+      <figcaption><output aria-live="polite"></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Two, every time</h2>
+    <p>In November 1750 he wrote to a friend about something so simple that he could not believe no one had noticed.</p>
+    <p>Take any solid with flat sides. Count its corners. Take away the number of its edges. Add the number of its faces. You get two. A cube, a pyramid, a cut diamond, a football: always two.</p>
+    <p>The Greeks had studied these solids for centuries, and Kepler had built a solar system from them. They measured them. It had not occurred to anyone simply to count.</p>
+    <p>It took a hundred years to see what the two was about. It has nothing to do with corners or with straight edges. It belongs to the ball. Anything that could be blown up into a ball gives two. Put a hole through it, like a picture frame, and it gives nought, however you cut the faces. He had found a number that survives being bent.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="solids">
+      <div class="tools"><button type="button" data-kind="pyramid">Pyramid</button><button type="button" data-kind="cube">Cube</button><button type="button" data-kind="gem">Twenty sides</button><button type="button" data-kind="ball">Football</button><button type="button" data-kind="frame">Frame</button></div>
+      <svg viewBox="0 0 600 470" role="img" aria-label="A solid that turns, with its corners, edges and faces counted beneath"></svg>
+      <div class="tools"><label for="spin">Turn it <input id="spin" type="range" min="0" max="360" value="28"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The circle hidden in growth</h2>
+    <p>There is a number, a little over 2.718, that belongs to everything that grows by feeding on itself, such as money at interest or a colony of yeast. Euler called it <i>e</i>. There is another, π, that belongs to circles. And there is <i>i</i>, whose square is minus one, which had no business existing.</p>
+    <p>He asked what happens to growth when you push it sideways. Raise <i>e</i> to a power that has an <i>i</i> in it, and add up the series term by term. Each new term is at a right angle to the last, and soon they shrink away to nothing. The place where they end always lies on a circle.</p>
+    <p>Go exactly half way round, a distance of π, and you land on minus one.</p>
+    <blockquote><i>e<sup>iπ</sup></i> + 1 = 0</blockquote>
+    <p>Growth, the circle, the impossible number, one, and nothing. He never wrote it quite like that. He wrote the general rule and went on to the next thing. Radio, sound, and the electric current in your wall are all calculated with it, millions of times a second.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="circle">
+      <svg viewBox="0 0 600 500" role="img" aria-label="Arrows laid end to end, each at a right angle to the last and soon shrinking. The last one always touches a circle."></svg>
+      <div class="tools"><label for="turn">Push it round <input id="turn" type="range" min="0" max="100" value="64"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Fewer distractions</h2>
+    <p>At thirty-one he almost lost the sight of his right eye. <i>Now I will have fewer distractions</i>, he said. King Frederick of Prussia, who preferred wits, called him his Cyclops.</p>
+    <p>At fifty-nine a cataract took most of the other. He went home to St Petersburg and carried on. He knew by heart the first hundred primes and their powers, and the whole of the <cite>Aeneid</cite>, down to the first and last line on each page. He walked round a big slate table while his sons and pupils wrote. In 1775 he finished about a paper a week. The academy was still printing them half a century after he died.</p>
+    <p>On his last day he taught a grandchild, worked out how fast a balloon would rise, and talked over lunch about the new planet, Uranus. Then his pipe fell. <i>He ceased to calculate and to live</i>, said Condorcet.</p>
+    <ul class="meet">
+      <li><b>On a bend in the road</b> If a road went straight into a curve, you would have to jerk the wheel. Instead it tightens little by little. He worked out that curve in full, and railways and motorways are laid along it.</li>
+      <li><b>In every textbook</b> The letters <i>e</i> and <i>i</i>, the sign Σ for a sum and <i>f</i>(<i>x</i>) are his. He made π usual.</li>
+      <li><b>In the advice of Laplace</b> “Read Euler, read Euler, he is the master of us all.”</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate" id="road">
+      <div class="tools"><button type="button" data-how="jerk">Straight into the bend</button><button type="button" data-how="ease">With his curve</button></div>
+      <svg viewBox="0 0 600 500" role="img" aria-label="A car driving round a bend seen from above, with its steering wheel and a line that shows how far the wheel is turned"></svg>
+      <div class="tools"><label for="drive">Drive <input id="drive" type="range" min="0" max="1000" value="430"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p><a href="https://scholarlycommons.pacific.edu/euler/">The Euler Archive</a>, his papers, more than eight hundred of them. William Dunham, <cite>Euler: The Master of Us All</cite>, 1999. His own <cite>Letters to a German Princess</cite>, written for a girl of fifteen, are still a fine place to begin. <a href="https://en.wikipedia.org/wiki/Leonhard_Euler">Wikipedia</a>, against which most dates here were checked. The child and the cat come from an old friend’s memoir.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. We did not mend his eye.</p>
+  </div>
+  <a class="next" href="../pierre-simon-laplace/index.html"><span>Next</span><b>Pierre-Simon Laplace</b></a>
+</footer>
+<script src="../assets/book.js"></script>
+<script src="bridges.js"></script>
+<script src="solids.js"></script>
+<script src="circle.js"></script>
+<script src="road.js"></script>
+</body>
+</html>

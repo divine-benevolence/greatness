@@ -1,0 +1,78 @@
+/* The welcome page: five spreads that show everyone together. */
+
+.welcome h1{font-size:clamp(58px,6.6vw,116px)}
+.welcome .left{display:flex;flex-direction:column;padding-bottom:32px}
+.faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-block:auto}
+.faces a{display:block;background:var(--field);aspect-ratio:1/1.13;overflow:hidden;position:relative}
+.faces img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.faces a:is(:hover,:focus-visible){outline:3px solid var(--rubric);outline-offset:0;z-index:1}
+.faces .all a{display:grid;place-content:center;text-align:center;background:var(--ink);color:var(--white);text-decoration:none;font:400 clamp(17px,1.5vw,24px)/1.1 var(--title)}
+.faces .all a:hover{background:var(--rubric)}
+.welcome .known{margin-bottom:22px}
+.turn{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:22px;padding-top:12px;border-top:var(--rule);font-style:italic}
+.atlas .plate output a{font-style:italic}
+.atlas .tools button[aria-pressed=false]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+#globe svg{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;overflow:visible}
+#globe svg:active{cursor:grabbing}
+#globe [data-who]{cursor:pointer}
+
+/* lives */
+.lives{position:relative;width:100%;height:min(66vh,640px);margin-bottom:28px;font-size:16px}
+.lives .tick{position:absolute;top:0;bottom:0;border-left:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.lives .tick span{position:absolute;top:100%;left:0;transform:translateX(-50%);font-size:14px;padding-top:4px}
+.lives .now{position:absolute;top:-6px;bottom:0;border-left:3px solid var(--rubric)}
+.lives ol{position:absolute;inset:0;display:flex;flex-direction:column}
+.lives li{position:relative;flex:1}
+.lives li>*{position:absolute;top:50%;transition:left .8s cubic-bezier(.4,0,.2,1),width .8s cubic-bezier(.4,0,.2,1),translate .8s cubic-bezier(.4,0,.2,1)}
+.lives .bar{height:13px;margin-top:-6.5px;border:2px solid var(--ink);background:var(--field)}
+.lives .on .bar{background:repeating-linear-gradient(90deg,var(--ink) 0 2px,var(--white) 2px 4.5px)}
+.lives .living .bar{border-right:0}
+.lives svg{width:26px;height:26px;margin:-13px 0 0 -13px;overflow:visible}
+.lives svg path{fill:var(--field);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.lives .done svg path{fill:#f2c63f}
+.lives a{white-space:nowrap;text-decoration:none;translate:0 -50%;padding:2px 11px;line-height:1.2}
+.lives .before a{translate:-100% -50%}
+.lives a:hover{text-decoration:underline}
+
+/* fields */
+.loom{border-collapse:collapse;width:100%;max-width:600px;font-size:16.5px;line-height:1.1}
+.loom th{font-weight:400;text-align:left;padding:0}
+.loom thead th{height:134px;vertical-align:bottom;font-style:italic}
+.loom thead button{all:unset;cursor:pointer;writing-mode:vertical-rl;rotate:180deg;padding:10px 0;display:block;margin:auto;white-space:nowrap;line-height:1.3}
+.loom thead button:is(:hover,:focus-visible){color:var(--rubric)}
+.loom thead button:focus-visible{outline:2px solid}
+.loom tbody th{white-space:nowrap;padding-right:12px}
+.loom tbody a{text-decoration:none;display:block;padding:3px 0}
+.loom tbody a:hover{text-decoration:underline}
+.loom td{padding:0;height:min(3.35vh,31px);min-width:20px;background:linear-gradient(var(--ink),var(--ink)) 50% 50%/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 50% 50%/100% 1px no-repeat;text-align:center}
+.loom i{display:inline-block;vertical-align:middle;border-radius:50%;border:2.5px solid var(--ink)}
+.loom .w2{width:19px;height:19px;background:var(--ink)}
+.loom .w1{width:13px;height:13px;background:var(--field)}
+.loom .lit{background-size:3px 100%,100% 3px}
+.loom .lit .w2{background:var(--rubric);border-color:var(--rubric)}
+.loom .lit .w1{border-color:var(--rubric)}
+.loom tr.row td{background-size:1px 100%,100% 3px}
+.key{display:inline-block;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);vertical-align:-2px;margin:0 3px 0 10px}
+.key.full{background:var(--ink)}
+
+/* threads */
+#threads [data-who]{cursor:pointer}
+
+/* the list of names now has company above it, so its portraits stay on their own spread */
+.contents .right{position:relative}
+.contents h2{font:400 clamp(34px,3.5vw,54px)/1.06 var(--title);letter-spacing:-.008em}
+.names .portrait{position:absolute;height:auto;inset:0 0 0 50%}
+.names .portrait>img{max-height:100vh}
+
+@media(max-width:860px){
+  .welcome .right{order:0}
+  .faces{gap:5px;margin-block:8px 0}
+  .plate.wide{padding-inline:14px}
+  .lives{height:600px;font-size:15px}
+  .loom{font-size:14.5px}
+  .loom td{min-width:0;height:29px}
+  .loom .w2{width:15px;height:15px}.loom .w1{width:11px;height:11px}
+  .loom tbody th{padding-right:6px}
+  .names .portrait{position:static}
+}

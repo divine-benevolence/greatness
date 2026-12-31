@@ -253,3 +253,39 @@ def campidoglio(ink, light):
 rima('#2b0d0a', '#fff6e6', ['#f3c64a', '#fff6e6', '#2f5f8f'])
 knots('#6a2413', '#fffaf0')
 campidoglio('#10262c', '#fbfaf3')
+
+
+def tape(paper, ink, text='WE CAN ONLY SEE A SHORT DISTANCE AHEAD '):
+    """Turing: punched teleprinter tape, five holes to a letter. It spells the last line of his paper of 1950."""
+    code = '\0E\nA SIU\rDRJNFCKTZLWHYPQOBG\1MXV\2'; u = 11; s = f'<rect width="{len(text)*u}" height="48" fill="{ink}"/><path d="M0 3H{len(text)*u}V45H0z" fill="{paper}"/>'
+    for i, ch in enumerate(text):
+        x, v = i*u+u/2, code.index(ch); s += f'<circle cx="{x}" cy="27.6" r="1.5" fill="{ink}"/>'
+        for b, y in enumerate((8.6, 15.4, 21.8, 33.4, 40)):
+            if v >> b & 1: s += f'<circle cx="{x}" cy="{y}" r="2.9" fill="{ink}"/>'
+    write('tape', len(text)*u, s)
+
+
+def bridges(ink, light, water):
+    """Euler: a river with seven bridges, and no way to cross each of them once."""
+    s = f'<path d="M0 30H266V48H0z" fill="{water}"/>' + ''.join(f'<path d="M0 {y}' + 'q4.75 -3 9.5 0t9.5 0'*14 + f'" fill="none" stroke="{light}" stroke-width="1.3"/>' for y in (36, 41, 46))
+    for k in range(7):
+        x = k*38
+        s += f'<path d="M{x} 40V20Q{x+19} 6 {x+38} 20V40H{x+33}Q{x+31} 25 {x+19} 24Q{x+7} 25 {x+5} 40z" fill="{light}" stroke="{ink}" stroke-width="2"/><path d="M{x} 15Q{x+19} 1 {x+38} 15" fill="none" stroke="{ink}" stroke-width="2.4"/>'
+        s += ''.join(f'<path d="M{x+d} {15-(1-((d-19)/19)**2)*7:.1f}v5.5" stroke="{ink}" stroke-width="1.5"/>' for d in range(3, 38, 5))
+        s += ''.join(f'<path d="M{x+19+math.sin(a)*13:.1f} {38-math.cos(a)*14:.1f}L{x+19+math.sin(a)*17:.1f} {38-math.cos(a)*20:.1f}" stroke="{ink}" stroke-width="1.2"/>' for a in (-.9, -.45, 0, .45, .9))
+    write('bridges', 266, s)
+
+
+def curves(ink, light, gold):
+    """Laplace: the bell curve he explained, as an Empire frieze, and Napoleon's bees."""
+    g = lambda x, m: 42-34*math.exp(-((x-m)/11)**2/2); s = f'<rect width="144" height="48" fill="{ink}"/>'
+    for m in range(-24, 193, 24):
+        s += '<path d="M'+'L'.join(f'{x} {g(x, m):.1f}' for x in range(m-36, m+37, 2))+f'" fill="none" stroke="{light}" stroke-width="2"/>'
+    for m in range(0, 145, 48):
+        s += f'<g transform="translate({m} 30)" fill="{gold}"><path d="M0-11C-3-11-3-7-2.500-6C-4-2-3 5 0 9C3 5 4-2 2.500-6C3-7 3-11 0-11z"/><path d="M-2.500-4C-8-4-9 3-7 8C-4 5-2.500 1-2-2zM2.500-4C8-4 9 3 7 8C4 5 2.500 1 2-2z"/></g>'
+    write('curves', 144, s+f'<path d="M0 2.5H144M0 45H144" stroke="{light}" stroke-width="2"/>')
+
+
+tape('#fffdf0', '#17191c')
+bridges('#26133a', '#fffaf6', '#4d6fae')
+curves('#11261a', '#fffbe9', '#e0b94a')

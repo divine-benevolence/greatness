@@ -3,6 +3,7 @@
    Georgian: Caslon, cut in London in the 1720s.
    Stuart: the Fell types, bought for the university press at Oxford in the 1670s.
    Modern: lettering in the line of Edward Johnston's alphabet for the London Underground, 1916.
+   Wartime: capitals in the manner of the Ministry of Information posters of 1939.
    Everything is scoped to .britain, so nations can share the contents page. */
 
 .britain{--rule:7px double var(--ink);--title:"Caslon Display","Caslon",Baskerville,Georgia,serif}
@@ -16,4 +17,9 @@
 .britain.modern{--title:"Hammersmith","Gill Sans",Cabin,sans-serif}
 .britain.modern h1{letter-spacing:-.025em;line-height:.96}
 .britain.modern .essay h2+p::first-letter{line-height:.74;padding-top:.06em}
+
+.britain.wartime{--title:"Cabin","Gill Sans",sans-serif}
+.britain.wartime h1{text-transform:uppercase;letter-spacing:.035em;font-size:clamp(42px,4.7vw,76px)}
+.britain.wartime .essay h2{text-transform:uppercase;letter-spacing:.025em;font-size:clamp(28px,2.75vw,42px);line-height:1.12}
+.britain.wartime .essay h2+p::first-letter{line-height:.74;padding-top:.06em}
 @media(max-width:860px){.britain :is(.right>*,.portrait){position:relative}}

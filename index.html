@@ -13,18 +13,103 @@
 <link rel="stylesheet" href="nations/india.css">
 <link rel="stylesheet" href="nations/italy.css">
 <link rel="stylesheet" href="nations/switzerland.css">
+<link rel="stylesheet" href="assets/atlas.css">
 </head>
 <body>
-<main class="spread contents">
+<main>
+
+<section class="spread welcome atlas" style="--field:#a8bccb;--ink:#14213a;--white:#fdfbf2;--sea:#8fa9bf">
   <div class="left">
     <h1>Greatness</h1>
     <p class="known">A book of people who changed how the rest of us think and live. Two pages for the life, and then as many as the work deserves.</p>
+    <ul class="faces">
+        <li><a href="dante-alighieri/index.html" style="--field:#d4664c" title="Dante Alighieri"><img src="assets/portraits/small/dante-alighieri.webp" alt="Dante Alighieri" width="320" height="362"></a></li>
+        <li><a href="leonardo-da-vinci/index.html" style="--field:#e4d3b0" title="Leonardo da Vinci"><img src="assets/portraits/small/leonardo-da-vinci.webp" alt="Leonardo da Vinci" width="320" height="362"></a></li>
+        <li><a href="michelangelo/index.html" style="--field:#78bcc4" title="Michelangelo"><img src="assets/portraits/small/michelangelo.webp" alt="Michelangelo" width="320" height="362"></a></li>
+        <li><a href="johannes-kepler/index.html" style="--field:#cdb257" title="Johannes Kepler"><img src="assets/portraits/small/johannes-kepler.webp" alt="Johannes Kepler" width="320" height="362"></a></li>
+        <li><a href="isaac-newton/index.html" style="--field:#d08d92" title="Isaac Newton"><img src="assets/portraits/small/isaac-newton.webp" alt="Isaac Newton" width="320" height="362"></a></li>
+        <li><a href="thomas-bayes/index.html" style="--field:#7fb0a4" title="Thomas Bayes"><img src="assets/portraits/small/thomas-bayes.webp" alt="Thomas Bayes" width="320" height="362"></a></li>
+        <li><a href="leonhard-euler/index.html" style="--field:#cf93b8" title="Leonhard Euler"><img src="assets/portraits/small/leonhard-euler.webp" alt="Leonhard Euler" width="320" height="362"></a></li>
+        <li><a href="pierre-simon-laplace/index.html" style="--field:#7fb488" title="Pierre-Simon Laplace"><img src="assets/portraits/small/pierre-simon-laplace.webp" alt="Pierre-Simon Laplace" width="320" height="362"></a></li>
+        <li><a href="nikola-tesla/index.html" style="--field:#b19ad3" title="Nikola Tesla"><img src="assets/portraits/small/nikola-tesla.webp" alt="Nikola Tesla" width="320" height="362"></a></li>
+        <li><a href="rabindranath-tagore/index.html" style="--field:#cf8258" title="Rabindranath Tagore"><img src="assets/portraits/small/rabindranath-tagore.webp" alt="Rabindranath Tagore" width="320" height="362"></a></li>
+        <li><a href="marie-curie/index.html" style="--field:#b7c98b" title="Marie Curie"><img src="assets/portraits/small/marie-curie.webp" alt="Marie Curie" width="320" height="362"></a></li>
+        <li><a href="albert-einstein/index.html" style="--field:#b9bdbb" title="Albert Einstein"><img src="assets/portraits/small/albert-einstein.webp" alt="Albert Einstein" width="320" height="362"></a></li>
+        <li><a href="bhagat-puran-singh/index.html" style="--field:#d6bf98" title="Bhagat Puran Singh"><img src="assets/portraits/small/bhagat-puran-singh.webp" alt="Bhagat Puran Singh" width="320" height="362"></a></li>
+        <li><a href="alan-turing/index.html" style="--field:#e3c653" title="Alan Turing"><img src="assets/portraits/small/alan-turing.webp" alt="Alan Turing" width="320" height="362"></a></li>
+        <li><a href="roger-penrose/index.html" style="--field:#6fb0d8" title="Roger Penrose"><img src="assets/portraits/small/roger-penrose.webp" alt="Roger Penrose" width="320" height="362"></a></li>
+        <li><a href="sant-singh-maskeen/index.html" style="--field:#8ba6d4" title="Sant Singh Maskeen"><img src="assets/portraits/small/sant-singh-maskeen.webp" alt="Sant Singh Maskeen" width="320" height="362"></a></li>
+        <li><a href="carl-sagan/index.html" style="--field:#e0a268" title="Carl Sagan"><img src="assets/portraits/small/carl-sagan.webp" alt="Carl Sagan" width="320" height="362"></a></li>
+        <li class="all"><a href="#names">All<br>names</a></li>
+    </ul>
+    <nav class="turn" aria-label="On this page"><a href="#when">When they lived</a><a href="#what">What they did</a><a href="#threads">Who led to whom</a><a href="#names">All names</a></nav>
+  </div>
+  <div class="right">
+    <figure class="plate" id="globe">
+      <svg viewBox="0 0 600 600" role="group" tabindex="0" aria-label="A globe with a star at the place where each person was most active. Drag it, or use the arrow keys, to turn it."></svg>
+      <div class="tools"><label for="closer">Come closer <input id="closer" type="range" min="0" max="100" value="0" step="any"></label><button type="button" class="quiet">Whole world</button></div>
+      <figcaption><output aria-live="polite">Turn the globe, and press a star.</output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay atlas" style="--field:#dfc79a;--ink:#2b1a10;--white:#fffaf0">
+  <div class="left">
+    <h2>Seven hundred and sixty years</h2>
+    <p>Each bar is a life, and each star is the work that person is best known for. Move the year along and see who shared the world. After Dante there is nobody for a hundred and thirty years. In 1905 five of them are alive at once.</p>
+    <p>Now set them side by side by age. Newton and Turing were twenty-three. Tagore was past fifty. One star stands beyond the end of the bar: the paper that made Bayes famous was found by a friend after he died.</p>
+    <p>One man has no star. Sant Singh Maskeen spoke for decades, a line at a time, and no single day of it was the great one.</p>
+  </div>
+  <div class="right">
+    <figure class="plate wide" id="when">
+      <div class="tools"><button type="button" data-mode="year">By the calendar</button><button type="button" data-mode="age">By age</button></div>
+      <div class="lives"></div>
+      <div class="tools"><label for="moment"><span>Year</span> <input id="moment" type="range" min="1265" max="2030" value="1905"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay atlas" style="--field:#c3d0ae;--ink:#18261c;--white:#fbfdf2">
+  <div class="left">
+    <h2>What they worked at</h2>
+    <p>Read across for a person, and down for a subject. A full bead is the centre of someone’s work. An open one is something they also did, and did well.</p>
+    <p>Nobody has only one bead. Leonardo has five. Newton wrote more about scripture than about gravity. Kepler set the planets to music, and Euler wrote a book on harmony that musicians found too mathematical, and mathematicians too musical.</p>
+    <p>We chose the beads, and you may disagree with some of them.</p>
+  </div>
+  <div class="right">
+    <figure class="plate wide" id="what">
+      <table class="loom"></table>
+      <figcaption><output><span class="key full"></span>the centre of their work <span class="key"></span>they also did this<br>Point at a name or a subject.</output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay atlas" style="--field:#dcae9c;--ink:#2c1414;--white:#fff8f2;--rubric:#96201c">
+  <div class="left">
+    <h2>Who led to whom</h2>
+    <p>On the right are the debts. Kepler found how the planets move, Newton found why, Laplace found why they stay, and Einstein found what Newton had been looking at.</p>
+    <p>On the left are the friendships and the quarrels. Leonardo and Michelangelo could not bear each other. Tagore and Einstein sat and talked about whether the Moon is there when nobody looks.</p>
+    <p>Two men from Punjab stand a little apart from the rest, tied to each other by a book.</p>
+  </div>
+  <div class="right">
+    <figure class="plate wide" id="threads">
+      <svg viewBox="0 0 600 628" role="group" aria-label="The names in order of birth, joined by curves. Curves on the right show who built on whom, and on the left who met or argued."></svg>
+      <div class="tools"><button type="button">Follow a thread</button></div>
+      <figcaption><output aria-live="polite"></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread contents" id="names">
+  <div class="left">
+    <h2>All names</h2>
 
     <!-- In order of birth. To add someone: copy one <li>, then see README.md -->
     <ul class="names">
       <li class="italy medieval" style="--field:#d4664c;--ink:#2b0d0a;--frieze:url(ornaments/rima.svg);--frieze-repeat:0 0 round;--band:'Dante Alighieri'">
         <a href="dante-alighieri/index.html">
-          <figure class="portrait"><div class="frieze"></div><img src="assets/portraits/dante-alighieri.svg" alt="" width="1000" height="1135"><figcaption>The love that moves the sun and the other stars</figcaption><div class="frieze"></div></figure>
+          <figure class="portrait"><div class="frieze"></div><img src="assets/portraits/dante-alighieri.svg" alt="" width="1000" height="1135" loading="lazy"><figcaption>The love that moves the sun and the other stars</figcaption><div class="frieze"></div></figure>
           <span class="text"><b>Dante Alighieri</b><small>Florentine, 1265 to 1321. The Comedy.</small></span>
         </a>
       </li>
@@ -58,6 +143,18 @@
           <span class="text"><b>Thomas Bayes</b><small>English, 1701 or 1702 to 1761. Probability.</small></span>
         </a>
       </li>
+      <li class="switzerland enlightenment" style="--field:#cf93b8;--ink:#26133a;--frieze:url(ornaments/bridges.svg);--frieze-repeat:0 0 round;--band:'Leonhard Euler'">
+        <a href="leonhard-euler/index.html">
+          <figure class="portrait"><div class="frieze"></div><img src="assets/portraits/leonhard-euler.svg" alt="" width="1000" height="1135" loading="lazy"><figcaption>The master of us all</figcaption><div class="frieze"></div></figure>
+          <span class="text"><b>Leonhard Euler</b><small>Swiss, 1707 to 1783. Mathematics, all of it.</small></span>
+        </a>
+      </li>
+      <li class="france empire" style="--field:#7fb488;--ink:#11261a;--frieze:url(ornaments/curves.svg);--frieze-repeat:0 0 round;--band:'Pierre-Simon Laplace'">
+        <a href="pierre-simon-laplace/index.html">
+          <figure class="portrait"><div class="frieze"></div><img src="assets/portraits/pierre-simon-laplace.svg" alt="" width="1000" height="1135" loading="lazy"><figcaption>He had no need of that hypothesis</figcaption><div class="frieze"></div></figure>
+          <span class="text"><b>Pierre-Simon Laplace</b><small>French, 1749 to 1827. Chance.</small></span>
+        </a>
+      </li>
       <li class="america gilded" style="--field:#b19ad3;--ink:#1c1233;--frieze:url(ornaments/kilim.svg);--frieze-repeat:50% 0 repeat-x;--band:'Nikola Tesla'">
         <a href="nikola-tesla/index.html">
           <figure class="portrait"><div class="frieze"></div><img src="assets/portraits/nikola-tesla.svg" alt="" width="1000" height="1135" loading="lazy"><figcaption>A magnet that turns while standing still</figcaption><div class="frieze"></div></figure>
@@ -88,6 +185,12 @@
           <span class="text"><b>Bhagat Puran Singh</b><small>Punjabi, 1904 to 1992. Service.</small></span>
         </a>
       </li>
+      <li class="britain wartime" style="--field:#e3c653;--ink:#17191c;--frieze:url(ornaments/tape.svg);--frieze-repeat:0 0 round;--band:'Alan Turing'">
+        <a href="alan-turing/index.html">
+          <figure class="portrait"><div class="frieze"></div><img src="assets/portraits/alan-turing.svg" alt="" width="1000" height="1135" loading="lazy"><figcaption>We can only see a short distance ahead</figcaption><div class="frieze"></div></figure>
+          <span class="text"><b>Alan Turing</b><small>English, 1912 to 1954. The computer, codes.</small></span>
+        </a>
+      </li>
       <li class="britain modern" style="--field:#6fb0d8;--ink:#0d1b38;--frieze:url(ornaments/rhombs.svg);--frieze-repeat:50% 0 repeat-x;--band:'Roger Penrose'">
         <a href="roger-penrose/index.html">
           <figure class="portrait"><div class="frieze"></div><img src="assets/portraits/roger-penrose.svg" alt="" width="1000" height="1135" loading="lazy"><figcaption>How to draw what cannot be seen</figcaption><div class="frieze"></div></figure>
@@ -109,6 +212,11 @@
     </ul>
   </div>
   <div class="right" aria-hidden="true"></div>
+</section>
+
 </main>
+<script src="assets/world.js"></script>
+<script src="assets/people.js"></script>
+<script src="assets/atlas.js"></script>
 </body>
 </html>

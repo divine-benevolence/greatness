@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-GB" class="france empire">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pierre-Simon Laplace</title>
+<meta name="description" content="The life and work of Pierre-Simon Laplace, who showed that the solar system holds together, and taught us how to be uncertain.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/france.css">
+<style>
+/* Empire green, with Napoleon’s bees in gold */
+:root{--field:#7fb488;--ink:#11261a;--white:#fffbe9;--rubric:#9c2a1c;--frieze:url(../assets/ornaments/curves.svg);--frieze-repeat:0 0 round}
+.tools button[aria-pressed=false]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html#names">All names</a>
+    <h1>Pierre-Simon Laplace</h1>
+    <p class="known">He showed that the heavens run by themselves, and then taught the rest of us how to be uncertain.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>23 March 1749, Beaumont-en-Auge, Normandy</dd></div>
+      <div><dt>Died</dt><dd>5 March 1827, Paris, aged 77</dd></div>
+      <div><dt>Nationality</dt><dd>French</dd></div>
+      <div><dt>Family</dt><dd>Pierre, who dealt in cider, and Marie-Anne Sochon. He married Marie-Charlotte de Courty de Romanges. They had Sophie and Émile.</dd></div>
+      <div><dt>Meant to be</dt><dd>A priest</dd></div>
+      <div><dt>Examined</dt><dd>A cadet named Napoleon Bonaparte, in 1785. He passed.</dd></div>
+      <div><dt>Served</dt><dd>The king, the Republic, the Emperor, and the king again</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section>
+        <h2>Ideas</h2>
+        <ul>
+          <li><span class="year">1774</span><span>Reasoning from effects to causes</span></li>
+          <li><span class="year">1785</span><span>The riddle of Jupiter and Saturn</span></li>
+          <li><span class="year">1796</span><span>The dark star</span></li>
+          <li><span class="year">1796</span><span>The solar system from a cloud</span></li>
+          <li><span class="year">1810</span><span>Why the bell curve is everywhere</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Books</h2>
+        <ul>
+          <li><span class="year">1796</span><span><cite>The System of the World</cite></span></li>
+          <li><span class="year">1799</span><span><cite>Celestial Mechanics</cite>, five volumes to 1825</span></li>
+          <li><span class="year">1812</span><span><cite>Analytic Theory of Probabilities</cite></span></li>
+          <li><span class="year">1814</span><span><cite>A Philosophical Essay on Probabilities</cite></span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/pierre-simon-laplace.svg" alt="Drawing of a man with thin white hair brushed forward and a cool half smile, in a high white stock and a dark coat embroidered with leaves, with the star of an order on his breast" width="1000" height="1135">
+      <figcaption>Drawn after the portrait by Paulin Guérin, in the dress of the Empire. The border is a row of bell curves, and the bees of Napoleon.</figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The clock that seemed to be running down</h2>
+    <p>Newton could explain the planets, but not why they stayed. Each one pulls at all the others. Over the centuries, the old tables showed, Jupiter was speeding up and Saturn was falling behind. If it went on, Jupiter would drop into the Sun and Saturn would be lost. Newton thought that God might have to reach in now and then and put it right.</p>
+    <p>Euler tried to solve it, and Lagrange, and failed. In 1785 Laplace saw what they had missed. Five of Jupiter’s years are almost exactly two of Saturn’s. So the two planets keep meeting in nearly the same three places, and give each other the same small tug each time. The places creep round, and in about nine hundred years they have gone far enough that all the tugs are undone.</p>
+    <p>Nothing was falling. It was a very slow swing, and they had been watching half of it.</p>
+    <p>There is a story that Napoleon asked why his great book on the heavens never mentioned its Creator. <i>I had no need of that hypothesis</i>, he is said to have answered. If he did say it, he may only have meant that nobody had to reach in.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="swing">
+      <svg viewBox="0 0 600 610" role="img" aria-label="Jupiter and Saturn going round the Sun. Lines mark where they meet, in three places that slowly turn. Below, a wave shows Saturn running late and then early."></svg>
+      <div class="tools"><label for="years">Years <input id="years" type="range" min="0" max="9000" value="1400"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Order out of accidents</h2>
+    <p>Throw one die, and any face is as likely as another. Throw two and add them up, and seven comes more than the rest. Throw ten, and the totals heap up into a smooth hill.</p>
+    <p>That much gamblers knew. In 1810 Laplace proved something much stranger. It does not matter what you started with. The die can be loaded, or lopsided, or have nothing in the middle at all. Add up enough small accidents of any kind, and you get the same hill.</p>
+    <p>That is why the same curve turns up in the heights of soldiers, the errors of astronomers, and the letters that lie undelivered in the Paris post office each year, which was one of his own examples. They have nothing in common except that each is the sum of many small things.</p>
+    <p>It means that you can ask a thousand people, and say something true about sixty million, and also say how wrong you might be.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="heap">
+      <div class="tools"><button type="button" data-die="fair">A fair die</button><button type="button" data-die="loaded">A loaded one</button><button type="button" data-die="ends">Only 1 and 6</button></div>
+      <svg viewBox="0 0 600 400" role="img" aria-label="Bars showing how likely each total is. As more throws are added they form a bell curve."></svg>
+      <div class="tools"><label for="throws">Throws <input id="throws" type="range" min="1" max="24" value="3"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Boys and girls</h2>
+    <p>He was twenty-five when he found, by himself, the rule that a clergyman in Tunbridge Wells had left in a drawer. <a href="../thomas-bayes/index.html">Bayes</a> had one billiard table. Laplace took the idea and turned it on the world.</p>
+    <p>In Paris, year after year, a few more boys were baptised than girls. Was it luck? He had the registers for twenty-six years, with nearly half a million children in them. He asked how likely it was, given all those children, that a birth is really no more likely to be a boy than a girl.</p>
+    <p>Add the children a few at a time. At first the curve is broad, and anything is possible. Then it closes in. By the end the chance that he was wrong was about one in a million million million million million million million. He called it as certain as any moral truth.</p>
+    <p>He used the same reasoning to weigh Saturn, and to ask how far you should trust a witness, or a court. Probability, he wrote, is only common sense reduced to calculation.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="births">
+      <svg viewBox="0 0 600 420" role="img" aria-label="A curve showing how likely each possible share of boys is. As more births are counted it narrows and leaves one half behind."></svg>
+      <div class="tools"><label for="count">Count the children <input id="count" type="range" min="0" max="1000" value="420"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The star that keeps its light</h2>
+    <p>Throw a stone up, and it comes back. Throw it fast enough, and it does not. The bigger the world you stand on, the faster you must throw. In 1796, in a book for the general reader, Laplace wondered about a star so large that even light would not be fast enough. <i>The largest bodies in the universe</i>, he wrote, <i>may be invisible through their own size.</i></p>
+    <p>An English clergyman, John Michell, had thought of it a little earlier. It was the wrong theory of light, and he took it out of later editions. It was forgotten for a century, until <a href="../albert-einstein/index.html">Einstein</a>’s equations said the same, and <a href="../roger-penrose/index.html">Penrose</a> showed that they had to be taken seriously.</p>
+    <p>He was not an easy man to like. He borrowed without saying so, and changed his politics with the government. Napoleon made him a minister, and sacked him after six weeks for bringing <i>the spirit of the infinitely small</i> into the running of the country. But he was good to the young, and once kept quiet about his own work so that a beginner, Biot, could have the credit.</p>
+    <ul class="meet">
+      <li><b>In every opinion poll</b> And every drug trial, and every weather forecast that gives you a percentage.</li>
+      <li><b>In a metre</b> He sat on the commission that made it, one ten-millionth of the way from the pole to the equator.</li>
+      <li><b>In his last words</b> “What we know is little. What we do not know is immense.” Or so his friends reported.</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate" id="dark">
+      <svg viewBox="0 0 600 560" role="img" aria-label="A star sending out light. As the star grows, the light curves back, until none of it escapes."></svg>
+      <div class="tools"><label for="size">Make it wider <input id="size" type="range" min="0" max="300" value="238"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p><a href="https://www.gutenberg.org/ebooks/58881">A Philosophical Essay on Probabilities</a>, his own account without equations, free at Project Gutenberg. Roger Hahn, <cite>Pierre Simon Laplace: A Determined Scientist</cite>, 2005. Sharon Bertsch McGrayne, <cite>The Theory That Would Not Die</cite>, 2011, for the story of Bayes’ rule after Bayes. <a href="https://en.wikipedia.org/wiki/Pierre-Simon_Laplace">Wikipedia</a>, against which most dates here were checked.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. The face follows Jean-Baptiste Paulin Guérin’s painting. The embroidery is ours.</p>
+  </div>
+  <a class="next" href="../nikola-tesla/index.html"><span>Next</span><b>Nikola Tesla</b></a>
+</footer>
+<script src="../assets/book.js"></script>
+<script src="swing.js"></script>
+<script src="heap.js"></script>
+<script src="births.js"></script>
+<script src="dark.js"></script>
+</body>
+</html>

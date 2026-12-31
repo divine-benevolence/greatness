@@ -1,6 +1,8 @@
 /* Switzerland.
    The International Style of Basel and Zurich: one sans serif, everything ranged left,
-   no ornament, and a grid. Here the grid is left showing. */
+   no ornament, and a grid. Here the grid is left showing.
+   Enlightenment: before all that. A type in the Baskerville manner cut on the Upper Rhine in 1784,
+   just below Basel, in the plain double frame of a title page of the time. */
 
 .switzerland{--title:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--rule:3px solid var(--rubric)}
 .switzerland h1{letter-spacing:-.045em;line-height:.92}
@@ -13,4 +15,19 @@
 .switzerland .portrait figcaption{padding:12px 24px 20px;border-top:3px solid var(--rubric)}
 .switzerland .plate{align-items:flex-start}
 .switzerland .plate .tools{justify-content:flex-start}
+.switzerland.enlightenment{--title:"Baskervville","Baskerville",Georgia,serif;--rule:4px double var(--ink)}
+.enlightenment :is(h1,.essay h2,.lists h2,.meet b,.next b){letter-spacing:-.018em}
+.enlightenment h1{line-height:1}
+.enlightenment .essay h2+p{font-size:inherit;line-height:inherit}
+.enlightenment .essay h2+p::first-letter{font:400 4.5em/.76 var(--title);float:left;padding:.075em .09em 0 0;color:var(--rubric)}
+.enlightenment .essay h2+p+p{text-indent:1.5em;margin-top:0}
+.enlightenment .essay :is(blockquote+p,h2+p+blockquote){text-indent:0}
+.enlightenment :is(.right>*,.portrait){background-image:none}
+.enlightenment :is(.right>*,.portrait)::before{content:"";position:absolute;inset:9px;border:2.5px solid var(--ink);pointer-events:none}
+.enlightenment :is(.right>*,.portrait)::after{content:"";position:absolute;inset:15px;border:1px solid var(--ink);pointer-events:none}
+.enlightenment .portrait{padding:16px}
+.enlightenment figcaption{text-align:center}
+.enlightenment .portrait figcaption{padding:0 24px 18px;border:0;font-style:italic}
+.enlightenment .plate{align-items:center}
+.enlightenment .plate .tools{justify-content:center}
 @media(max-width:860px){.switzerland :is(.right>*,.portrait){position:relative}}

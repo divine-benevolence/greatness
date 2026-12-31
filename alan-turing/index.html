@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-GB" class="britain wartime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alan Turing</title>
+<meta name="description" content="The life and work of Alan Turing, who imagined the computer before there was one.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/britain.css">
+<style>
+/* The yellow of punched teleprinter tape */
+:root{--field:#e3c653;--ink:#17191c;--white:#fffdf0;--rubric:#b3301c;--frieze:url(../assets/ornaments/tape.svg);--frieze-repeat:0 0 round}
+.tools button[aria-pressed=false]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#enigma svg .key{cursor:pointer}
+#enigma svg .key:focus-visible{outline-offset:0}
+#game dl{display:grid;grid-template-columns:1.6em 1fr;gap:10px 6px;margin:0;font-size:18px;line-height:1.45}
+#game dt{color:var(--rubric)}
+.sum{padding:0 .1em}
+.wrong .sum{text-decoration:line-through;text-decoration-color:var(--rubric);text-decoration-thickness:2.5px}
+#fish canvas{touch-action:none;cursor:crosshair}
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html#names">All names</a>
+    <h1>Alan Turing</h1>
+    <p class="known">He imagined a machine that could do anything a person can do by following rules. Then he needed one.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>23 June 1912, Maida Vale, London</dd></div>
+      <div><dt>Died</dt><dd>7 June 1954, Wilmslow, Cheshire, aged 41</dd></div>
+      <div><dt>Nationality</dt><dd>British</dd></div>
+      <div><dt>Family</dt><dd>Julius, a civil servant in India, and Ethel Sara Stoney. He and his brother John grew up in foster homes in England while their parents were in Madras.</dd></div>
+      <div><dt>Studied</dt><dd>King’s College, Cambridge, and Princeton</dd></div>
+      <div><dt>First love</dt><dd>Christopher Morcom, a school friend, who died of tuberculosis at eighteen</dd></div>
+      <div><dt>Ran</dt><dd>A marathon in 2 hours 46 minutes</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section>
+        <h2>Work</h2>
+        <ul>
+          <li><span class="year">1936</span><span>The universal machine</span></li>
+          <li><span class="year">1940</span><span>The bombe, against Enigma</span></li>
+          <li><span class="year">1945</span><span>Design for the ACE, a computer</span></li>
+          <li><span class="year">1950</span><span>The imitation game</span></li>
+          <li><span class="year">1952</span><span>How animals get their spots</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Papers</h2>
+        <ul>
+          <li><span class="year">1936</span><span><cite>On Computable Numbers</cite></span></li>
+          <li><span class="year">1950</span><span><cite>Computing Machinery and Intelligence</cite></span></li>
+          <li><span class="year">1952</span><span><cite>The Chemical Basis of Morphogenesis</cite></span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/alan-turing.svg" alt="Drawing of a man of thirty-eight with dark hair combed flat from a side parting, heavy eyebrows and a level, amused look, in a tweed jacket and tie" width="1000" height="1135">
+      <figcaption>Drawn after the photographs of 1951. The border is punched tape. In the code of the time it reads: <i>we can only see a short distance ahead.</i></figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>A machine made of nothing</h2>
+    <p>His headmaster was worried about him. <i>If he is to be solely a scientific specialist</i>, he wrote home, <i>he is wasting his time at a public school.</i></p>
+    <p>At twenty-three he was lying in a meadow at Grantchester, after a run, thinking about a famous question. Is there a method that can settle, for any statement in mathematics, whether it can be proved? To answer it he had to say exactly what a method is. Nobody ever had.</p>
+    <p>He pictured a person with a pencil, and took away everything that did not matter. What was left was a strip of paper marked in squares, and something that looks at one square at a time. It can read a mark, write a mark, and move one step left or right. What it does next depends on a short list of rules. That is all.</p>
+    <p>Then he showed that one such machine could be given the rules of any other, written on its own tape, and would become it. It was a computer, with programs, described in 1936 to settle a question in logic. He proved in passing that there are things no machine can ever work out. The answer to the famous question was no.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="tape">
+      <div class="tools"><button type="button" data-kind="count">It counts</button><button type="button" data-kind="busy">It wanders</button></div>
+      <svg viewBox="0 0 600 500" role="img" aria-label="A strip of paper in squares, a head reading one square, and the table of rules it follows"></svg>
+      <div class="tools"><button type="button" data-do="step">One step</button><button type="button" data-do="run">Run</button></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The letter that is never itself</h2>
+    <p>The German forces hid their messages with a machine like a typewriter. Press a key, and a current runs through three wheels full of crossed wires, bounces off the end, comes back through the wheels by another road, and lights a lamp. Then a wheel turns, and every wire has moved. Press the same key again and a different lamp lights.</p>
+    <p>There was a plugboard too. The number of ways to set it all up came to about 159 million million million, and it changed at midnight.</p>
+    <p>Three Polish mathematicians, Marian Rejewski, Jerzy Różycki and Henryk Zygalski, had been the first to break it. In 1939, weeks before the invasion, they gave the British everything they had. Turing took charge of the naval version, the hardest one, because, he said, no one else was doing anything about it and he could have it to himself.</p>
+    <p>Type on it. It is wired as the real ones were, without the plugboard. Try to make a letter turn into itself. You cannot, because of the way the current bounces back. It looks like a strength. It was a crack in the wall.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="enigma">
+      <svg viewBox="0 0 600 590" role="group" aria-label="An Enigma machine. Each key sends a current through three wheels and back, and lights another letter."></svg>
+      <div class="tools"><button type="button" class="quiet">Set the wheels back</button></div>
+      <figcaption><output aria-live="polite"></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Weather report</h2>
+    <p>Suppose you can guess a few words. The Germans were tidy. Every morning a station sent the weather, and it began with the word for weather report. But where in the message is it?</p>
+    <p>Slide the guess along under the code. Wherever a letter would have to stand for itself, you are wrong, and can move on. In a minute, with a pencil, you have thrown away a good many of the places.</p>
+    <p>For what remained Turing designed a machine as big as a wardrobe, the bombe. It took a guess, ran through the settings of the wheels, and stopped where nothing contradicted anything. Gordon Welchman made it far faster. By the end there were about two hundred of them, and most of the people who ran them were young women of the Navy, who were told not to ask what they were for.</p>
+    <p>To choose what to try first, he weighed evidence, a little for this and a little against that. It was the idea of <a href="../thomas-bayes/index.html">Thomas Bayes</a>, made to work in a hurry. When they ran short of people he and three others wrote to Churchill over everyone’s head. The answer came back marked <i>Action this day</i>.</p>
+    <p>Nobody can say how many lives it saved. It was kept secret for thirty years. He could not tell even his mother.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="crib">
+      <svg viewBox="0 0 600 330" role="img" aria-label="A coded message, and beneath it the German word for weather report, which slides along. Letters that match are marked, because no letter can stand for itself." data-cipher="NGJNYHGMNRWOCYTIVGIORRXXWHHF"></svg>
+      <div class="tools"><label for="slide">Slide the guess <input id="slide" type="range" min="0" max="15" value="2"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>Can machines think?</h2>
+    <p>He thought the question was too vague to mean much, and in 1950 he replaced it with a game. You type to someone in another room. You may ask whatever you like. If you cannot tell whether it is a person or a machine, what exactly are you denying it when you say it does not think?</p>
+    <p>He gave a sample. Read it slowly, and check the machine’s arithmetic.</p>
+    <p>He believed that machines would play the game well by the end of the century, and that by then people would speak of machines thinking without expecting to be contradicted. He took the objections one at a time, kindly, including the one that says it would be too dreadful. Consolation, he thought, was better than argument there.</p>
+    <p>The paper ends: <i>We can only see a short distance ahead, but we can see plenty there that needs to be done.</i></p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="game">
+      <div class="sheet"><dl>
+        <dt>Q</dt><dd>Please write me a sonnet on the subject of the Forth Bridge.</dd>
+        <dt>A</dt><dd>Count me out on this one. I never could write poetry.</dd>
+        <dt>Q</dt><dd>Add 34957 to 70764.</dd>
+        <dt>A</dt><dd><i>(Pause about 30 seconds and then give as answer)</i> <span class="sum">105621.</span></dd>
+        <dt>Q</dt><dd>Do you play chess?</dd>
+        <dt>A</dt><dd>Yes.</dd>
+      </dl></div>
+      <div class="tools"><button type="button">Check the sum</button></div>
+      <figcaption><output aria-live="polite">From “Computing Machinery and Intelligence”, <cite>Mind</cite>, 1950.</output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>How the leopard got them</h2>
+    <p>In his last years he turned to living things. An egg is round and the same all over. How does it know where to put the stripes?</p>
+    <p>Suppose, he said, that there are two chemicals in the skin. One makes more of itself, and more of the other. The other holds the first one back, and spreads faster. That is enough. From an even grey, spots appear, or stripes, and nobody has drawn them. It has since been found at work in the skin of fish, in the ridges of a mouse’s palate, and in the spacing of its fingers. This fish runs on a later version of his equations.</p>
+    <p>In January 1952, as the paper went to press, his house was burgled. He told the police, and in telling them mentioned that he had a boyfriend. That was a crime. He did not think that he had anything to be ashamed of, and said so. To stay out of prison he accepted a year of hormone injections meant to take away his desire. He lost his security clearance.</p>
+    <p>He was found dead two years later, at forty-one, from cyanide, with a half-eaten apple by the bed. The inquest said suicide. His mother and some historians have thought it an accident with his chemicals. In 2009 the prime minister apologised. <i>We’re sorry</i>, he said. <i>You deserved so much better.</i> In 2017 thousands of other men were pardoned, under what everyone calls Turing’s law.</p>
+    <ul class="meet">
+      <li><b>In your hand</b> Every phone and computer is his universal machine, with a very long tape.</li>
+      <li><b>On a fifty pound note</b> Since 2021, on his birthday. The punched tape on the note spells the date in ones and noughts.</li>
+      <li><b>In every talking machine</b> They still get measured against his game, and people still disagree about what it proves.</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate" id="fish">
+      <canvas width="960" height="800" role="img" aria-label="A fish whose spots or stripes grow by themselves"></canvas>
+      <div class="tools"><label for="coat">Spots <input id="coat" type="range" min="0" max="100" value="70" aria-label="From spots to stripes"> Stripes</label><button type="button" class="quiet">Rub it out</button></div>
+      <figcaption>Touch the fish to disturb it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p>Andrew Hodges, <cite>Alan Turing: The Enigma</cite>, the biography to read. <a href="https://turingarchive.kings.cam.ac.uk/">The Turing Digital Archive</a>, his papers at King’s College. <a href="https://bletchleypark.org.uk/">Bletchley Park</a>, where a rebuilt bombe runs at the museum next door. <a href="https://en.wikipedia.org/wiki/Alan_Turing">Wikipedia</a>, against which most dates here were checked.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, in ink and white on toned paper, like every portrait in this book. He is thirty-eight, and has just been elected to the Royal Society.</p>
+  </div>
+  <a class="next" href="../roger-penrose/index.html"><span>Next</span><b>Roger Penrose</b></a>
+</footer>
+<script src="../assets/book.js"></script>
+<script src="tape.js"></script>
+<script src="enigma.js"></script>
+<script src="crib.js"></script>
+<script src="game.js"></script>
+<script src="fish.js"></script>
+</body>
+</html>
