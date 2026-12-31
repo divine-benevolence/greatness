@@ -24,7 +24,7 @@ def flowers(ink, light):
         g += f'<circle cy="13" r="3" fill="{ink}"/></g>'
         unit.append(g)
     dots = ''.join(f'<path d="M{x} 20l3 4l-3 4l-3-4z" fill="{light}"/>' for x in (0, 48, 96))
-    (OUT/'flowers.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">{"".join(unit)}{dots}</svg>\n')
+    (OUT/'flowers.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48" preserveAspectRatio="none">{"".join(unit)}{dots}</svg>\n')
 
 
 def rhombs(ink, a, b, length=2600, height=48, side=30):
@@ -68,7 +68,7 @@ rhombs('#0d1b38', '#f4c93c', '#fbf8ec')
 
 
 def write(name, w, body):
-    (OUT/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="48" viewBox="0 0 {w} 48">{body}</svg>\n')
+    (OUT/f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="48" viewBox="0 0 {w} 48" preserveAspectRatio="none">{body}</svg>\n')
 
 
 RAINBOW = ['#b3202a', '#d9641e', '#e8b81c', '#3d8a45', '#2f74b5', '#3b3f94', '#6d3a8c']
@@ -203,3 +203,53 @@ alpana('#fff7ec')
 phulkari(['#c4452a', '#e07b2c', '#a51f4d', '#d64a6c', '#f0b93a'])
 inlay('#101a3a', '#fbfbf4', '#a3262e', '#2f6b4a', '#c99a2e', '#2b4a9b')
 message('#241018', '#fff8ea')
+
+
+def rima(ink, light, colours):
+    """Dante: terza rima as a braid. Each bead is a line of verse, each thread a rhyme, sounded three times."""
+    s, step = '', 16
+    for k in range(-1, 8):                              # rhyme k falls on lines 3k-2, 3k and 3k+2
+        c, up = colours[k % 3], -1 if k % 2 else 1
+        xs = [step*(3*k+d)+8 for d in (-2, 0, 2)]
+        for a, b in zip(xs, xs[1:]):
+            d = f'M{a} 24C{a+4} {24-up*22} {b-4} {24-up*22} {b} 24'
+            s += f'<path d="{d}" stroke="{ink}" stroke-width="7.5"/><path d="{d}" stroke="{c}" stroke-width="4"/>'
+    beads = ''
+    for i in range(-2, 20):
+        k = i//3 if i % 3 != 1 else i//3+1
+        beads += f'<circle cx="{i*step+8}" cy="24" r="5.4" fill="{colours[k % 3]}" stroke="{ink}" stroke-width="2"/><circle cx="{i*step+8}" cy="24" r="1.7" fill="{light}"/>'
+    write('rima', 288, f'<g fill="none" stroke-linecap="round">{s}</g>{beads}')
+
+
+def knots(ink, light):
+    """Leonardo: an endless plait, after the knots he drew by the sheet. Over, under, over."""
+    n, w, amp = 3, 96, 15
+    strands = [[(x, 24+amp*math.sin(2*math.pi*(x/w+i/n))) for x in range(-8, w+9, 2)] for i in range(n)]
+    path = lambda p: 'M'+'L'.join(f'{x} {y:.1f}' for x, y in p)
+    def rope(p): d = path(p); return f'<path d="{d}" stroke="{ink}" stroke-width="10.5"/><path d="{d}" stroke="{light}" stroke-width="6.6"/><path d="{d}" stroke="{ink}" stroke-width="1.1"/>'
+    s = ''.join(rope(p) for p in strands)
+    cross = []
+    for i in range(n):
+        for j in range(i+1, n):
+            for a, b in zip(range(len(strands[i])-1), range(1, len(strands[i]))):
+                if (strands[i][a][1]-strands[j][a][1])*(strands[i][b][1]-strands[j][b][1]) <= 0: cross.append((strands[i][a][0], i, j, a))
+    for m, (x, i, j, a) in enumerate(sorted(cross)):    # at every crossing one strand is redrawn on top, turn about
+        top = max(i, j, key=lambda q: strands[q][min(a+3, len(strands[q])-1)][1]) if round(x/(w/6)) % 2 else min(i, j, key=lambda q: strands[q][min(a+3, len(strands[q])-1)][1])
+        s += rope(strands[top][max(0, a-4):a+6])
+    dots = ''.join(f'<circle cx="{x}" cy="{y}" r="2" fill="{ink}"/>' for x in range(0, w+1, 16) for y in (3.5, 44.5))
+    write('knots', w, f'<g fill="none">{s}</g>{dots}')
+
+
+def campidoglio(ink, light):
+    """Michelangelo: the net of curves he laid in the pavement of the Capitoline square."""
+    s = f'<rect width="120" height="48" fill="{ink}"/>'
+    for c in (-60, 0, 60, 120, 180):
+        for r in (60, 47, 33, 18):
+            s += f'<ellipse cx="{c}" cy="24" rx="{r}" ry="{r*.62:.1f}" fill="none" stroke="{light}" stroke-width="2.2"/>'
+    s += ''.join(f'<path d="M{c} 11L{c+5} 24L{c} 37L{c-5} 24z" fill="{light}"/>' for c in (0, 60, 120))
+    write('campidoglio', 120, s+f'<path d="M0 1.5H120M0 46.5H120" stroke="{light}" stroke-width="3"/>')
+
+
+rima('#2b0d0a', '#fff6e6', ['#f3c64a', '#fff6e6', '#2f5f8f'])
+knots('#6a2413', '#fffaf0')
+campidoglio('#10262c', '#fbfaf3')

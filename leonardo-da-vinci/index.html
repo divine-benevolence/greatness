@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB" class="italy humanist">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leonardo da Vinci</title>
+<meta name="description" content="The life and work of Leonardo da Vinci, who drew everything in order to understand it.">
+<link rel="stylesheet" href="../assets/book.css">
+<link rel="stylesheet" href="../nations/italy.css">
+<style>
+/* Red chalk on old paper, his own material */
+:root{--field:#e4d3b0;--ink:#6a2413;--white:#fffaf0;--rubric:#b0321a;--frieze:url(../assets/ornaments/knots.svg);--frieze-repeat:0 0 round}
+#mirror .page{width:min(100%,500px);transition:transform .9s cubic-bezier(.4,0,.2,1);transform:scaleX(-1)}
+#mirror.seen .page{transform:none}
+.hand{font:italic clamp(21px,1.85vw,27px)/1.62 var(--text);color:var(--ink)}
+.page svg{margin-top:20px;width:100%}
+.tools button[aria-pressed=false]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(prefers-reduced-motion:reduce){#mirror .page{transition:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="spread opening">
+  <div class="left">
+    <a class="back" href="../index.html">All names</a>
+    <h1>Leonardo da Vinci</h1>
+    <p class="known">He painted fewer than twenty-five pictures, filled thousands of pages, and wanted to know everything.</p>
+
+    <dl class="facts">
+      <div><dt>Born</dt><dd>15 April 1452, in or near Vinci, Tuscany</dd></div>
+      <div><dt>Died</dt><dd>2 May 1519, Amboise, France, aged 67</dd></div>
+      <div><dt>Nationality</dt><dd>Florentine</dd></div>
+      <div><dt>Parents</dt><dd>Ser Piero, a notary, and Caterina, a young countrywoman. They were not married.</dd></div>
+      <div><dt>Trained</dt><dd>With Andrea del Verrocchio, Florence, from about fourteen</dd></div>
+      <div><dt>Worked for</dt><dd>Ludovico Sforza in Milan, Cesare Borgia, the Medici in Rome, and King Francis I of France</dd></div>
+      <div><dt>Household</dt><dd>His pupils Salaì and Francesco Melzi, through the later part of his life</dd></div>
+    </dl>
+
+    <div class="lists">
+      <section>
+        <h2>Paintings</h2>
+        <ul>
+          <li><span class="year">1475</span><span><cite>The Annunciation</cite></span></li>
+          <li><span class="year">1489</span><span><cite>Lady with an Ermine</cite></span></li>
+          <li><span class="year">1498</span><span><cite>The Last Supper</cite></span></li>
+          <li><span class="year">1503</span><span><cite>Mona Lisa</cite>, begun</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>From the notebooks</h2>
+        <ul>
+          <li><span class="year">1485</span><span>The parachute</span></li>
+          <li><span class="year">1487</span><span>The air screw</span></li>
+          <li><span class="year">1488</span><span>Beating wings</span></li>
+          <li><span class="year">1490</span><span>The Vitruvian Man</span></li>
+          <li><span class="year">1502</span><span>A bridge for the Golden Horn</span></li>
+          <li><span class="year">1510</span><span>The body, dissected and drawn</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <div class="right">
+    <figure class="portrait">
+      <div class="frieze"></div>
+      <img src="../assets/portraits/leonardo-da-vinci.svg" alt="Drawing in red of an old man with a great bald forehead, heavy brows, and hair and beard falling in long waves" width="1000" height="1135">
+      <figcaption>Drawn after the red chalk head in Turin, which most scholars think he drew in a mirror. He loved knots. The one in the border has no end.</figcaption>
+      <div class="frieze"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The left hand</h2>
+    <p>He was a notary’s son, and should have been a notary. But his parents were not married, and the guild did not admit the illegitimate. So he was not sent to learn Latin. He called himself an unlettered man all his life, half ashamed and half boasting, and said that he would take experience for his teacher, since she had taught all the others.</p>
+    <p>He was left-handed, and wrote backwards, from right to left, every letter reversed. It was not a code. It is simply how a left hand goes when it does not want to smudge the ink. But it means that you need a mirror to hear him.</p>
+    <p>About seven thousand pages survive. There are shopping lists on them, jokes, sums, a note to find out what the tongue of a woodpecker is like. Almost none of it was published. He was always about to put it in order.</p>
+    <p>On one page, in the middle of notes about how birds fly, he remembers being a baby.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="mirror">
+      <div class="sheet page"><div class="hand" lang="it">Questo scriver sì distintamente del nibbio par che sia mio destino, perché nella prima ricordazione della mia infanzia e’ mi parea che, essendo io in culla, che un nibbio venissi a me, e mi aprissi la bocca colla sua coda.</div>
+      <svg viewBox="0 0 400 150" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-linecap="round"><path d="M200 74C170 40 118 22 40 30C76 38 104 50 124 66C96 60 74 60 56 66C98 72 140 84 176 92M200 74C230 40 282 22 360 30C324 38 296 50 276 66C304 60 326 60 344 66C302 72 260 84 224 92" stroke-width="2.6"/><path d="M176 92C186 104 192 118 184 142L200 130L216 142C208 118 214 104 224 92" stroke-width="2.6"/><path d="M192 72C192 58 196 52 201 52C207 52 209 60 208 73M206 58l9 4l-8 3" stroke-width="2.4"/><path d="M60 34l26 14M84 32l24 18M110 34l24 24M138 42l22 26M340 34l-26 14M316 32l-24 18M290 34l-24 24M262 42l-22 26M190 118l6 16M210 118l-6 16M182 92l10 20M218 92l-10 20M200 80v44" stroke-width="1.3"/></g></svg></div>
+      <div class="tools"><button type="button">Hold up a mirror</button></div>
+      <figcaption>The words are his. The page is imagined.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The measure of a man</h2>
+    <p>An old Roman architect named Vitruvius had written that a well-made man fits both a circle and a square. Several people had tried to draw it, with the circle and the square sharing one centre, and got a man with arms like an ape.</p>
+    <p>Leonardo measured. He took a tape to young men in Milan, from the chin to the hairline, from the elbow to the armpit. And he saw what was wrong. The two figures do not have the same centre. The middle of the square is lower down. The middle of the circle is the navel.</p>
+    <p>His instructions are written, backwards, above the drawing. Open your legs until you are lower by a fourteenth of your height. Raise your arms until your fingertips are level with the top of your head. Then your navel is the centre, and the space between your legs is a perfect triangle.</p>
+    <p>Do it, and watch him leave the square and find the circle. The geometry here is computed from his own numbers. They work.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="man">
+      <svg viewBox="0 0 600 600" role="img" aria-label="A man inside a square and a circle. With arms level he fills the square. With arms and legs spread he touches the circle."></svg>
+      <div class="tools"><label for="arms">Raise the arms <input id="arms" type="range" min="0" max="100" value="100"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>The great bird</h2>
+    <p>He bought caged birds in the market in order to let them go. He wanted to be generous, and he wanted to watch.</p>
+    <p>For more than twenty years he tried to work out how a man might fly. He drew wings of cane and silk, jointed like a bat’s, beaten by the arms and legs. He drew a screw of starched linen that would, if turned fast enough, <i>bore itself into the air and climb</i>. He drew a pyramid of cloth under which, he said, anyone could throw himself from any height without harm.</p>
+    <p>He was right about the last. In the year 2000 a British skydiver, Adrian Nicholas, built it from the drawing and rode it down over South Africa. The experts had warned him that it would not work. He said it was a smoother ride than a modern one.</p>
+    <p>He was wrong about the others, and in the end he knew why. A man is too heavy for his muscles. Late in life he stopped drawing wings that flap, and began to draw wings that hold still and use the wind. He was four hundred years early.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="machine">
+      <div class="tools"><button type="button" data-kind="screw">Air screw</button><button type="button" data-kind="wing">Wings</button><button type="button" data-kind="tent">Parachute</button></div>
+      <svg viewBox="0 0 600 520" role="img" aria-label="One of Leonardo’s flying machines, which moves as you turn the handle"></svg>
+      <div class="tools"><label for="crank"><span>Turn</span> <input id="crank" type="range" min="0" max="1000" value="120"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
+    <h2>A bridge with no nails</h2>
+    <p>When he wrote to the ruler of Milan asking for work, he listed ten things he could do. Nine were for war. The tenth, at the end, was that in peacetime he could also paint.</p>
+    <p>First on the list were bridges, light and strong and easy to carry. This is one of them. It has no nails, no rope and no glue. Each pole goes over one beam and under the next, and the weight that ought to bring it down is what locks it together. The more you load it, the tighter it holds. Soldiers could build one across a river in minutes, and take it away with them.</p>
+    <ul class="meet">
+      <li><b>In the operating theatre</b> A heart surgeon in Cambridge changed the way he repaired valves in 2005, after studying Leonardo’s drawings of how they open.</li>
+      <li><b>Across a road in Norway</b> The Sultan’s engineers thought his 240-metre bridge for Istanbul impossible. A small version was built near Oslo in 2001. In 2019 engineers at MIT tested the full design as a model, and it stood.</li>
+      <li><b>In her smile</b> He spent years learning which muscles move the lips, and then hid the edges of her mouth in shadow, so that it changes while you look.</li>
+      <li><b>On a blank page</b> He looked at things as if no one had looked before. It costs nothing, and he left no patent.</li>
+    </ul>
+  </div>
+  <div class="right">
+    <figure class="plate" id="bridge">
+      <svg viewBox="0 178 600 294" role="img" aria-label="A wooden arch being built pole by pole across a stream, each pole locked by the others"></svg>
+      <div class="tools"><label for="poles">Lay the poles <input id="poles" type="range" min="0" max="7" value="7"></label></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="notes">
+    <h2>Read further</h2>
+    <p><a href="https://www.leonardodigitale.com/">Leonardo Digitale</a>, the notebooks, page by page. <a href="https://www.gutenberg.org/ebooks/5000">The Notebooks</a> in English, free at Project Gutenberg. Martin Kemp, <cite>Leonardo</cite>. <a href="https://en.wikipedia.org/wiki/Leonardo_da_Vinci">Wikipedia</a>, against which most dates here were checked. Dates for pages of the notebooks are approximate.</p>
+    <h2>The drawing</h2>
+    <p>Placed by hand and cut as lines, like every portrait in this book, but this one alone is printed in red, because he used red chalk. Some scholars doubt that the Turin drawing is a self-portrait. We hope that it is.</p>
+  </div>
+  <a class="next" href="../michelangelo/index.html"><span>Next</span><b>Michelangelo</b></a>
+</footer>
+<script src="../assets/book.js"></script>
+<script src="mirror.js"></script>
+<script src="man.js"></script>
+<script src="machine.js"></script>
+<script src="bridge.js"></script>
+</body>
+</html>

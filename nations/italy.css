@@ -1,0 +1,23 @@
+/* Italy.
+   All three so far are Tuscans, so the frame is the striped marble of Tuscan churches.
+   Medieval: letters between the chancery hand and the gothic, for a poem copied by scribes.
+   Humanist: after the roman type cut in Venice for Aldus Manutius in 1495, while Leonardo was painting the Last Supper.
+   Roman: the capitals of the old inscriptions, which Michelangelo cut into the only work he ever signed. */
+
+.italy{--rule:4px solid var(--ink)}
+.italy :is(.right>*,.portrait)::before{content:"";position:absolute;inset:8px;pointer-events:none;border:9px solid;
+  border-image:repeating-linear-gradient(135deg,var(--ink) 0 11px,var(--white) 11px 22px) 9}
+.italy :is(.right>*,.portrait){outline:1.5px solid var(--ink);outline-offset:-8px}
+.italy :is(.right>*,.portrait)::after{content:"";position:absolute;inset:17px;border:1.5px solid var(--ink);pointer-events:none}
+.italy .portrait{padding:19px}
+
+.medieval{--title:"Almendra","Luminari",Georgia,serif}
+.medieval h1{font-size:clamp(50px,6vw,98px);letter-spacing:-.01em}
+.medieval .essay h2{font-size:clamp(38px,3.9vw,60px)}
+.humanist{--title:"Cardo","Bembo",Georgia,serif}
+.humanist h1{letter-spacing:-.022em}
+.roman{--title:"Cinzel","Trajan Pro",Georgia,serif}
+.roman h1{font-size:clamp(38px,4.3vw,70px);letter-spacing:-.005em}
+.roman .essay h2{font-size:clamp(30px,2.9vw,45px);line-height:1.14}
+.roman .meet b,.roman .lists h2{font-size:20px}
+@media(max-width:860px){.italy :is(.right>*,.portrait){position:relative}}

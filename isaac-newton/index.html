@@ -10,6 +10,7 @@
 <style>
 /* Crimson, the colour he chose for his own rooms */
 :root{--field:#d08d92;--ink:#2a0f14;--white:#fbf3ea;--rubric:#9c1c26;--frieze:url(../assets/ornaments/spectrum.svg)}
+.tools button[aria-pressed=false]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .principia{text-align:center;padding-block:30px}
 .principia p{line-height:1.35}
 .principia hr{border:0;border-top:1px solid var(--ink);margin:14px 0}
@@ -92,6 +93,23 @@
 
 <section class="spread essay">
   <div class="left">
+    <h2>A telescope six inches long</h2>
+    <p>The prism told him something about telescopes. A lens is a prism bent round into a circle. It must split light too. That was why every telescope in the world showed the stars with a coloured fringe, and why astronomers were building them longer and longer, some of them the length of a church, to thin the colours out.</p>
+    <p>A mirror does not split light. It throws back every colour at the same angle. So in 1668 he built a telescope with a curved mirror at the bottom instead of a lens at the top, and a small flat mirror to turn the light out through a hole in the side, where he could put his eye.</p>
+    <p>He did all of it himself. He invented the alloy, cast the mirror, ground it, and made the tools that he ground it with. Somebody asked him, when he was old, where he had got his tools. If he had waited for other people to make his tools and things for him, he said, he would never have made anything.</p>
+    <p>It was about six inches long, and did the work of one ten times the length. In 1671 he let the Royal Society see it. They had never heard of him. They made him a Fellow within weeks.</p>
+  </div>
+  <div class="right">
+    <figure class="plate" id="scope">
+      <svg viewBox="0 0 600 560" role="img" aria-label="Light from a star passing through a telescope. A lens brings each colour to a different point. A mirror brings them all to one."></svg>
+      <div class="tools"><button type="button" data-kind="lens">With a lens</button><button type="button" data-kind="mirror">With his mirror</button></div>
+      <figcaption><output></output></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="spread essay">
+  <div class="left">
     <h2>From the apple to the Moon</h2>
     <p>He told the story himself, as an old man, to his friend William Stukeley. He had been sitting in the garden when an apple fell, and he wondered why it should always fall straight down. The apple did not hit him on the head. What struck him was a question. If the pull reaches the top of the tree, and the top of a mountain, why should it stop there? Why not the Moon?</p>
     <p>But the Moon does not fall. Or does it? Imagine a cannon on a mountain so high that there is no air. Fire it, and the ball curves down to the ground. Fire harder, and it lands further off. Fire hard enough, and the ground curves away as fast as the ball falls. It is still falling. It simply never arrives. That is what the Moon is doing.</p>
@@ -136,7 +154,7 @@
       <li><b>Every time something is launched</b> Flights to the Moon and Mars are still steered with his laws. Einstein’s corrections matter only at the edges.</li>
       <li><b>At the seaside</b> He explained why there are two high tides a day: the Moon pulls the near side of the Earth more than its middle, and the middle more than the far side.</li>
       <li><b>In anything that changes</b> How fast a fever spreads, how a bridge bends, when a loan is paid off. The calculus is the language of change.</li>
-      <li><b>Behind the big telescopes</b> His first mirror telescope was about six inches long. The largest in the world use mirrors for the same reason he did.</li>
+      <li><b>Behind the big telescopes</b> The largest in the world, and the ones in space, use mirrors for the same reason he did.</li>
     </ul>
   </div>
   <div class="right">
@@ -174,6 +192,7 @@
 </footer>
 <script src="../assets/book.js"></script>
 <script src="prism.js"></script>
+<script src="scope.js"></script>
 <script src="cannon.js"></script>
 </body>
 </html>
